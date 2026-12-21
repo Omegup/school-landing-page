@@ -1,27 +1,113 @@
 {
-  "title": "Main features of",
-  "schoolName": "Forfellow",
-  "subtitle": "At Forfellow, we put our users at the center. Administrators, teachers, parents and students each have their own space, designed to meet their specific needs. Our solution is fully responsive and works on both computer and mobile, so everyone can access their school, anywhere and anytime.",
-  "adminSpace": {
-    "title": "Admin Space",
-    "description": "Manage schedules, track students and teachers, control billing and access detailed reports."
+  "kicker": "Forfellow spaces",
+  "title": "One school,",
+  "accent": "four spaces.",
+  "watch": "See it in action",
+  "previous": "Previous image",
+  "next": "Next image",
+  "enlarge": "Enlarge: {{title}}",
+  "admin": {
+    "name": "Admin",
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "See enrolment, attendance and payments at a glance."
+    },
+    "schedule": {
+      "title": "Timetable",
+      "description": "Build timetables around classrooms, classes and teacher availability."
+    },
+    "fees": {
+      "title": "School fees",
+      "description": "Compare billed, paid and outstanding fees by period and category."
+    },
+    "invoice": {
+      "title": "Billing and reminders",
+      "description": "Track payments and schedule push, email or text reminders."
+    },
+    "evaluation": {
+      "title": "Assessments",
+      "description": "Check class averages and see which marks are still missing."
+    },
+    "grades": {
+      "title": "Grade entry",
+      "description": "Review exams, marks and averages for each student in one table."
+    },
+    "forms": {
+      "title": "Custom forms",
+      "description": "Create enrolment forms with file uploads and signatures."
+    },
+    "reports": {
+      "title": "Report cards",
+      "description": "Prepare report cards and transcripts, then share them with families."
+    }
   },
-  "teacherSpace": {
-    "title": "Teacher Space",
-    "description": "Access your classes, enter grades, share resources and communicate easily with your students and their parents."
+  "teacher": {
+    "name": "Teachers",
+    "dashboard": {
+      "title": "My classes",
+      "description": "See your next lesson and take attendance right on your phone."
+    },
+    "homework": {
+      "title": "Homework",
+      "description": "Send instructions and files to the whole class or selected students."
+    },
+    "conduct": {
+      "title": "Class behaviour",
+      "description": "Record praise, observations and actions taken in class."
+    },
+    "exams": {
+      "title": "Exams and grades",
+      "description": "Schedule an exam, enter marks and publish the results."
+    },
+    "comments": {
+      "title": "Teacher comments",
+      "description": "Write a comment for each student before releasing report cards."
+    }
   },
-  "studentSpace": {
-    "title": "Student Space",
-    "description": "View your courses, schedule, results and stay connected to your school through a simple and intuitive interface."
+  "parent": {
+    "name": "Parents",
+    "dashboard": {
+      "title": "My children",
+      "description": "Switch between children to see the latest news from school."
+    },
+    "fees": {
+      "title": "Invoices and payments",
+      "description": "View upcoming due dates and check payments you’ve already made."
+    },
+    "conduct": {
+      "title": "Behaviour",
+      "description": "Read praise and observations from teachers."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Get notified of absences and late arrivals and check attendance by subject."
+    },
+    "exams": {
+      "title": "Exams",
+      "description": "Check exam dates and see marks as soon as they’re published."
+    },
+    "reports": {
+      "title": "Results and reports",
+      "description": "Download your child’s reports and transcripts for each term."
+    }
   },
-  "parentSpace": {
-    "title": "Parent Space",
-    "description": "Access grades, absences and schedules, view invoices, communicate with teachers."
-  },
-  "management": "",
-  "communication": "",
-  "analytics": "",
-  "security": "",
-  "integration": "",
-  "support": ""
+  "student": {
+    "name": "Students",
+    "dashboard": {
+      "title": "My day",
+      "description": "Find your classes, homework and school news in one place."
+    },
+    "messages": {
+      "title": "Messages",
+      "description": "Ask questions and share documents or voice messages."
+    },
+    "schedule": {
+      "title": "Timetable",
+      "description": "Check the time, subject and room of your next class."
+    },
+    "homework": {
+      "title": "My homework",
+      "description": "Read instructions and deadlines, then tick off completed work."
+    }
+  }
 }

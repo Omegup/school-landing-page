@@ -1,11 +1,92 @@
 {
-  "demo": "",
-  "contact": "",
-  "getStarted": "",
-  "learnMore": "",
-  "yes": "",
-  "no": "",
-  "loading": "",
-  "error": "",
-  "success": ""
+  "brand": "Forfellow",
+  "omegup": "Omegup",
+  "title": "Forfellow — One app for your whole school",
+  "description": "Manage enrolment, timetables, attendance, grades and billing. Forfellow connects your school and its families on the web and on mobile.",
+  "languages": {
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "nav": {
+    "title": "Main navigation",
+    "footer": "Quick links",
+    "home": "Forfellow — Home",
+    "top": "Back to top",
+    "features": "Features",
+    "why": "In action",
+    "about": "About",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "demo": "Free demo",
+    "language": "Language",
+    "open": "Open menu",
+    "close": "Close"
+  },
+  "facts": {
+    "spaces": {
+      "title": "{{count}} spaces",
+      "detail": "For the whole school"
+    },
+    "modules": {
+      "title": "{{count}} modules",
+      "detail": "From class to billing"
+    },
+    "devices": {
+      "title": "Web and mobile",
+      "detail": "Always in sync"
+    },
+    "languages": {
+      "title": "3 languages",
+      "detail": "French, English and Arabic"
+    }
+  },
+  "day": {
+    "kicker": "A day with Forfellow",
+    "title": "A change at school?",
+    "accent": "Parents hear right away.",
+    "body": "A late arrival, a rescheduled class, a new assignment. The right families get a notification on their phones as soon as things change.",
+    "action": "See attendance in action",
+    "presences": {
+      "title": "Late arrival",
+      "message": "{{name}} · Maths · {{group}}",
+      "absent": "Absence reported"
+    },
+    "horaire": {
+      "title": "Timetable updated",
+      "message": "Friday’s English lesson moves to {{start}}."
+    },
+    "devoirs": {
+      "title": "New homework",
+      "message": "Maths · {{assignment}}"
+    }
+  },
+  "about": {
+    "kicker": "About us",
+    "title": "Built in Zarzis for schools.",
+    "body": "We built Forfellow at Omegup so school teams can spend less time entering the same information twice and more time with students.",
+    "audience": {
+      "question": "Who is Forfellow for?",
+      "answer": "Primary schools, kindergartens and educational clubs. Each member of the school community gets their own space."
+    },
+    "setup": {
+      "question": "How do we get started?",
+      "answer": "Our team helps you set up classes, timetables and billing, then walks your staff through their first steps."
+    },
+    "mobile": {
+      "question": "Can parents follow more than one child?",
+      "answer": "Yes. Parents can switch between children on one account to check homework, attendance, grades and invoices."
+    },
+    "assistant": {
+      "question": "What can the AI assistant do?",
+      "answer": "Administrators can ask “Who’s in 6A?” or check outstanding invoices. The assistant returns a table with links to the relevant records."
+    }
+  },
+  "pricing": {
+    "kicker": "Pricing",
+    "title": "Pricing for your school.",
+    "body": "Tell us how many students you have and which modules you need. We’ll prepare a personalised quote.",
+    "quote": "Request a quote"
+  },
+  "contactLead": "Planning a rollout or looking for a quote? Talk to our team about your school."
 }

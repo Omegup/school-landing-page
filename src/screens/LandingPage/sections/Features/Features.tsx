@@ -1,155 +1,184 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../components/ui/button";
-import { navigationItems } from "../../../../config/navigation";
+import { ChevronLeft, ChevronRight, Maximize2, Play } from "lucide-react";
 import {
-  useSchoolUpData,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "../../../../components/ui/dialog";
+import {
+  Tabs,
+  TabsList,
+  TabsContent,
+  TabsTrigger,
+} from "../../../../components/ui/tabs";
+import {
+  mainTabs,
   type MainTab,
   type MainTabId,
+  type Module,
 } from "../../../../lib/schoolUp-data";
 
-export const SectionComponentNodeSubsection = (): JSX.Element => {
-  const [activeMainTab, setActiveMainTab] = useState<MainTabId>("admin");
-  const [activeSubTab, setActiveSubTab] = useState("dashboard");
+function Screens({
+  module,
+  title,
+  desktop,
+}: {
+  module: Module;
+  title: string;
+  desktop: boolean;
+}) {
   const { t } = useTranslation("features");
-  const { mainTabs } = useSchoolUpData();
+  const [index, setIndex] = useState(0);
+  const count = module.images.length;
+  const image = module.images[index];
+  function step(offset: number) {
+    setIndex((i) => (i + count + offset) % count);
+  }
+  const pager = count > 1 && (
+    <div className="pager">
+      <button onClick={() => step(-1)} aria-label={t("previous")}>
+        <ChevronLeft size={18} />
+      </button>
+      <bdi dir="ltr" aria-live="polite">
+        {index + 1} / {count}
+      </bdi>
+      <button onClick={() => step(1)} aria-label={t("next")}>
+        <ChevronRight size={18} />
+      </button>
+    </div>
+  );
+  return (
+    <div className="screens" data-desktop={desktop}>
+      <Dialog>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            className="screen"
+            aria-label={t("enlarge", { title })}
+          >
+            <img key={image} src={image} alt={title} loading="lazy" />
+            <span>
+              <Maximize2 size={18} />
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent className="image-dialog" aria-describedby={undefined}>
+          <DialogTitle>{title}</DialogTitle>
+          <div className="image-full" data-desktop={desktop}>
+            <img src={image} alt={title} />
+          </div>
+          {pager}
+        </DialogContent>
+      </Dialog>
+      {pager}
+    </div>
+  );
+}
 
+export function Features({ play }: { play: (chapter: string) => void }) {
+  const { t, i18n } = useTranslation("features");
+  const [activeMainTab, setActiveMainTab] = useState<MainTabId>("admin");
+  const [index, setIndex] = useState(0);
   const currentMainTab: MainTab = useMemo(
     () => mainTabs.find((tab) => tab.id === activeMainTab) ?? mainTabs[0],
-    [activeMainTab, mainTabs]
+    [activeMainTab, mainTabs],
   );
 
-  const subTabs = currentMainTab.subTabs;
-  const featureData = currentMainTab.featuresBySubTab[activeSubTab];
-  const features = featureData?.features ?? [];
-  const images = featureData?.images ?? [];
-
-  const handleMainTabChange = (tabId: MainTabId) => {
-    setActiveMainTab(tabId);
-    const newMainTab = mainTabs.find((tab) => tab.id === tabId);
-    const firstSubTab = newMainTab?.subTabs[0];
-    if (firstSubTab) {
-      setActiveSubTab(firstSubTab.id);
-    }
+  const module = currentMainTab.modules[index];
+  const chapter = module.chapter;
+  const root = activeMainTab + ".";
+  const feature = {
+    title: t(root + module.id + ".title"),
+    description: t(root + module.id + ".description"),
   };
-
   return (
-    <section
-      id={navigationItems[4].id}
-      className="flex flex-col flex-start w-full items-start gap-[15px] "
-    >
-      <div className="w-full mt-[-1.00px] text-[#323232] font-['Krona_One'] text-[24px] font-normal leading-[110%] tracking-[-1.536px]">
-        <span>{t("title")} </span>
-        <span className="pl-1 text-[#3879f0]">{t("schoolName")}</span>
+    <section className="wrap page-section explorer" id="features">
+      <div className="section-intro">
+        <div className="section-label">{t("kicker")}</div>
+        <h2>
+          {t("title")} <em>{t("accent")}</em>
+        </h2>
       </div>
-      <div className="relative w-full text-[#323232] font-['Quicksand'] text-[16px] font-medium leading-[150%]">
-        {t("subtitle")}
-      </div>
-
-      <div className="flex flex-col w-full">
-        <div
-          className={`overflow-scroll flex flex-nowrap items-end gap-2 md:gap-[15px] px-4 md:px-[50px] py-4 md:py-[25px] relative self-stretch w-full flex-[0_0_auto] ${currentMainTab.primaryBgClass} rounded-[25px_25px_0px_0px] md:rounded-[50px_50px_0px_0px]`}
+      <Tabs
+        value={activeMainTab}
+        dir={i18n.dir()}
+        data-role={activeMainTab}
+        onValueChange={(id) => {
+          const role = mainTabs.find((tab) => tab.id === id);
+          if (role) {
+            setActiveMainTab(role.id);
+            setIndex(0);
+          }
+        }}
+      >
+        <TabsList className="role-tabs" aria-label={t("kicker")}>
+          {mainTabs.map(({ id, Icon }) => (
+            <TabsTrigger
+              value={id}
+              key={id}
+              className="role-tab"
+              data-role={id}
+            >
+              <Icon size={20} />
+              {t(id + ".name")}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent
+          value={activeMainTab}
+          className="modules"
+          key={activeMainTab}
         >
-          {mainTabs.map((tab) => {
-            const Icon = tab.Icon;
-            return (
-              <Button
-                key={tab.id}
-                onClick={() => handleMainTabChange(tab.id)}
-                className={`flex flex-col md:flex-row items-center justify-center gap-15 md:gap-2.5 px-2 md:px-5 py-2 md:py-2.5 relative md:flex-1 grow rounded-[20px] md:rounded-[50px] h-auto text-xs md:text-sm ${
-                  activeMainTab === tab.id
-                    ? `${tab.secondaryBgClass} ${tab.primaryTextClass}`
-                    : "bg-transparent text-white"
-                }`}
-                variant="ghost"
+          <div className="module-list">
+            {currentMainTab.modules.map(({ id }, i) => (
+              <button
+                key={id}
+                onClick={() => setIndex(i)}
+                aria-pressed={i === index}
+                aria-controls="module-preview"
               >
-                <div
-                  className={`h-[16px] w-auto  bg-transparent ${
-                    activeMainTab === tab.id
-                      ? `${tab.secondaryBgClass} ${tab.primaryTextClass} `
-                      : ""
-                  }`}
-                >
-                  <Icon />
-                </div>
-                <div className="w-fit mt-[-1.00px] font-quicksand-easyread-semibold font-[number:var(--quicksand-easyread-semibold-font-weight)] text-xs md:text-[length:var(--quicksand-easyread-semibold-font-size)] text-center tracking-[var(--quicksand-easyread-semibold-letter-spacing)] leading-[16px] md:leading-[var(--quicksand-easyread-semibold-line-height)] md:whitespace-nowrap [font-style:var(--quicksand-easyread-semibold-font-style)]">
-                  {tab.label}
-                </div>
-              </Button>
-            );
-          })}
-        </div>
-
-        <div
-          className={`flex flex-col h-auto md:h-[638px] items-start gap-4 md:gap-5 p-4 md:p-[25px]   w-full ${currentMainTab.secondaryBgClass} rounded-[0px_0px_25px_25px] md:rounded-[0px_0px_50px_50px] border-0`}
-        >
-          <div className="flex items-start gap-2 md:gap-5   w-full flex-[0_0_auto]  overflow-x-scroll scrollbar-hide  pb-2">
-            {subTabs.map((tab) => (
-              <Button
-                key={tab.id}
-                onClick={() => setActiveSubTab(tab.id)}
-                className={`inline-flex items-center justify-center gap-1 md:gap-2.5 px-3 md:px-5 py-2 md:py-2.5  flex-[0_0_auto] rounded-[25px] md:rounded-[50px] h-auto whitespace-nowrap ${
-                  activeSubTab === tab.id
-                    ? `${currentMainTab.primaryBgClass} hover:${currentMainTab.primaryBgClass} ${currentMainTab.lightTextClass} hover:${currentMainTab.lightTextClass}`
-                    : "bg-transparent text-[#323232] hover:bg-transparent"
-                }`}
-                variant="ghost"
-              >
-                <div className=" w-fit mt-[-1.00px] font-quicksand-easyread-semibold font-[number:var(--quicksand-easyread-semibold-font-weight)] text-xs md:text-[length:var(--quicksand-easyread-semibold-font-size)] text-center tracking-[var(--quicksand-easyread-semibold-letter-spacing)] leading-[16px] md:leading-[var(--quicksand-easyread-semibold-line-height)] whitespace-nowrap [font-style:var(--quicksand-easyread-semibold-font-style)]">
-                  {tab.label}
-                </div>
-              </Button>
+                <span dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+                {t(root + id + ".title")}
+                <ChevronRight size={17} />
+              </button>
             ))}
           </div>
-
-          <div className="flex flex-col md:flex-row items-start gap-4 md:gap-5 w-full flex-[0_0_auto] md:h-[524px]">
-            <div className="flex flex-col items-start gap-3 md:gap-[15px] h-full overflow-scroll order-2 md:order-1">
-              {features.map((feature, index) => (
-                <div
-                  key={index}
-                  className="relative [font-family:'Quicksand',Helvetica] font-normal text-black text-sm md:text-base tracking-[0] leading-4 md:leading-4"
+          <div className="module-preview" id="module-preview">
+            <div className="module-copy">
+              <div aria-live="polite">
+                <h3>{feature.title}</h3>
+                <p>
+                  {feature.description.split("\n").map((line, lineIndex) => (
+                    <React.Fragment key={lineIndex}>
+                      {line}
+                      {lineIndex <
+                        feature.description.split("\n").length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
+                </p>
+              </div>
+              {chapter && (
+                <a
+                  href="#home"
+                  className="scene-link"
+                  onClick={() => play(chapter)}
                 >
-                  <span className="font-[number:var(--quicksand-easyread-semibold-font-weight)] leading-[var(--quicksand-easyread-semibold-line-height)] font-quicksand-easyread-semibold [font-style:var(--quicksand-easyread-semibold-font-style)] tracking-[var(--quicksand-easyread-semibold-letter-spacing)] text-[length:var(--quicksand-easyread-semibold-font-size)]">
-                    {feature.title}
-                    <br />
-                  </span>
-
-                  <span className="font-medium text-xs md:text-sm leading-[18px] md:leading-[21px]">
-                    {feature.description
-                      .split("\n")
-                      .map((line, lineIndex) => (
-                        <React.Fragment key={lineIndex}>
-                          {line}
-                          {lineIndex <
-                            feature.description.split("\n").length - 1 && (
-                            <br />
-                          )}
-                        </React.Fragment>
-                      ))}
-                  </span>
-                </div>
-              ))}
+                  <Play size={13} fill="currentColor" />
+                  {t("watch")}
+                </a>
+              )}
             </div>
-
-            <div className="flex flex-1 min-w-fit md:justify-end justify-stretch gap-5 overflow-scroll w-full h-full order-1 md:order-2">
-              {images.map((image, index) => (
-                <img
-                  key={image}
-                  src={image}
-                  alt={`${currentMainTab.label} - ${activeSubTab} - ${
-                    index + 1
-                  }`}
-                  className={`object-contain rounded-[10px] ${
-                    activeMainTab === "admin"
-                      ? "md:max-w-[734px]"
-                      : "md:min-w-[216px] md:w-auto"
-                  } md:h-full w-full h-auto`}
-                />
-              ))}
-            </div>
+            <Screens
+              key={module.id}
+              module={module}
+              title={feature.title}
+              desktop={activeMainTab === "admin"}
+            />
           </div>
-        </div>
-      </div>
+        </TabsContent>
+      </Tabs>
     </section>
   );
-};
+}

@@ -1,65 +1,33 @@
 {
-  "title": "Contact Us",
-  "subtitle": {
-    "part1": "At ",
-    "part2": "Forfelllow",
-    "part3": ", we believe in open communication. Whether you have a question, need a quote, or want to discuss a project, we're here to help. Contact us and discover the power of our school management expertise."
-  },
+  "title": "Let’s talk about your school.",
   "form": {
     "labels": {
-      "fullName": "Full Name",
+      "fullName": "Full name",
       "email": "Email",
-      "phone": "Phone Number",
-      "message": "Message"
-    },
-    "placeholders": {
-      "fullName": "Full Name",
-      "email": "Email",
-      "phone": "Phone Number",
-      "message": "Your message..."
+      "phone": "Phone",
+      "message": "Your message"
     },
     "validation": {
-      "nameRequired": "Full name is required",
-      "nameMinLength": "Name must be at least 2 characters",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Invalid email address",
-      "phoneRequired": "Phone number is required",
-      "phoneInvalid": "Invalid phone number",
-      "messageRequired": "Message is required",
-      "messageMinLength": "Message must be at least 10 characters"
+      "name": "Enter your full name.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "message": "Use at least 10 characters for your message."
     },
     "submit": {
-      "send": "Send Message",
-      "sending": "Sending..."
+      "send": "Send message",
+      "sending": "Sending…"
     },
     "messages": {
-      "success": "Message sent successfully!",
-      "error": "Error sending message. Please try again.",
-      "networkError": "Network error. Please check your connection and try again.",
-      "serverError": "Server error. Please try again later.",
-      "validationError": "Please fill in all required fields correctly.",
-      "sending": "Sending your message...",
-      "timeout": "Request timeout. Please try again."
+      "success": "Thanks, your message has been sent.",
+      "error": "We couldn’t send your message. Try again or contact us by email."
     }
   },
   "footer": {
-    "quickLinks": {
-      "title": "Quick links",
-      "home": "Home",
-      "about": "About",
-      "whyUs": "Why us?",
-      "features": "Features",
-      "pricing": "Pricing",
-      "contact": "Contact"
-    },
     "contact": {
-      "title": "Contact us",
       "address": "10, Cyber Park Zarzis, Medenine",
       "email": "contact@omegup.tn",
       "phone": "+216 28 827 941"
     },
-    "description": "Follow Forfellow on our social networks for daily updates, tips and inspirations related to education and school management. Let's share together!",
-    "followUs": "Follow us",
     "poweredBy": "Powered by"
   }
 }

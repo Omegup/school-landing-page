@@ -1,33 +1,70 @@
-import { navigationItems } from "../../../../config/navigation";
-
 import { useTranslation } from "react-i18next";
+import { CalendarClock, CheckCheck, NotebookPen, Play } from "lucide-react";
 
-export const DivWrapperSubsection = (): JSX.Element => {
-  const { t } = useTranslation('advantages');
-  
+import type { TourPreview } from "../HeroSection/HeroSection";
+
+const moments = [
+  { chapter: "presences", Icon: CheckCheck, time: "08:07" },
+  { chapter: "horaire", Icon: CalendarClock, time: "08:45" },
+  { chapter: "devoirs", Icon: NotebookPen, time: "16:10" },
+];
+
+export function SchoolDay({
+  play,
+  preview,
+}: {
+  play: (chapter: string) => void;
+  preview?: TourPreview;
+}) {
+  const { t } = useTranslation();
   return (
-    <section id={navigationItems[2].id} className="flex flex-col w-full items-start gap-[15px] relative px-4 md:px-0">
-      <h2 className="w-full font-quicksand-easyread-semibold font-[number:var(--quicksand-easyread-semibold-font-weight)] text-black text-lg md:text-[length:var(--quicksand-easyread-semibold-font-size)] tracking-[var(--quicksand-easyread-semibold-letter-spacing)] leading-[22px] md:leading-[var(--quicksand-easyread-semibold-line-height)] [font-style:var(--quicksand-easyread-semibold-font-style)]">
-        {t('title')}
-      </h2>
-
-      <h3 className="w-full font-mysticgrove-whisperingwillow font-[number:var(--mysticgrove-whisperingwillow-font-weight)] text-black text-lg md:text-[length:var(--mysticgrove-whisperingwillow-font-size)] tracking-[-1px] md:tracking-[var(--mysticgrove-whisperingwillow-letter-spacing)] leading-[22px] md:leading-[var(--mysticgrove-whisperingwillow-line-height)] [font-style:var(--mysticgrove-whisperingwillow-font-style)]">
-        <span className="text-[#323232] tracking-[var(--mysticgrove-whisperingwillow-letter-spacing)] font-mysticgrove-whisperingwillow [font-style:var(--mysticgrove-whisperingwillow-font-style)] font-[number:var(--mysticgrove-whisperingwillow-font-weight)] leading-[var(--mysticgrove-whisperingwillow-line-height)] text-[length:var(--mysticgrove-whisperingwillow-font-size)]">
-          {t('subtitle.part1')}
-        </span>
-
-        <span className="text-[#3879f0] tracking-[var(--mysticgrove-whisperingwillow-letter-spacing)] font-mysticgrove-whisperingwillow [font-style:var(--mysticgrove-whisperingwillow-font-style)] font-[number:var(--mysticgrove-whisperingwillow-font-weight)] leading-[var(--mysticgrove-whisperingwillow-line-height)] text-[length:var(--mysticgrove-whisperingwillow-font-size)]">
-          {t('subtitle.part2')}
-        </span>
-
-        <span className="text-[#323232] tracking-[var(--mysticgrove-whisperingwillow-letter-spacing)] font-mysticgrove-whisperingwillow [font-style:var(--mysticgrove-whisperingwillow-font-style)] font-[number:var(--mysticgrove-whisperingwillow-font-weight)] leading-[var(--mysticgrove-whisperingwillow-line-height)] text-[length:var(--mysticgrove-whisperingwillow-font-size)]">
-          {t('subtitle.part3')}
-        </span>
-      </h3>
-
-      <p className="w-full [font-family:'Quicksand',Helvetica] font-medium text-black text-sm md:text-base tracking-[0] leading-5 md:leading-6">
-        {t('description')}
-      </p>
+    <section id="why" className="school-day">
+      <div className="wrap">
+        <div className="day-copy">
+          <div className="section-label">{t("day.kicker")}</div>
+          <h2>
+            {t("day.title")} <em>{t("day.accent")}</em>
+          </h2>
+          <p>{t("day.body")}</p>
+          <a
+            href="#home"
+            className="site-button"
+            onClick={() => play("presences")}
+          >
+            <Play fill="currentColor" size={15} />
+            {t("day.action")}
+          </a>
+        </div>
+        <div className="updates">
+          {moments.map(({ time, Icon, chapter }) => (
+            <a
+              key={chapter}
+              href="#home"
+              className="update"
+              hidden={chapter === "horaire" && preview?.notified === false}
+              onClick={() => play(chapter)}
+            >
+              <span className="event-icon">
+                <Icon size={22} />
+              </span>
+              <span>
+                <strong>
+                  {t(
+                    chapter === "presences" && preview?.absent
+                      ? "day.presences.absent"
+                      : "day." + chapter + ".title",
+                  )}
+                </strong>
+                {preview && t("day." + chapter + ".message", preview)}
+              </span>
+              <time dateTime={time}>
+                <bdi dir="ltr">{time}</bdi>
+              </time>
+              <Play size={14} fill="currentColor" />
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
-};
+}

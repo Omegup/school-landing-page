@@ -1,50 +1,60 @@
-import { DivSubsection } from "./sections/NavigationSection/NavigationSection";
-import { DivWrapperSubsection } from "./sections/WhyUs/WhyUs";
-import { Frame1Subsection } from "./sections/DemoCallToActionSection/DemoCallToActionSection";
-import { Frame2Subsection } from "./sections/Footer/Footer";
-import { FrameSubsection } from "./sections/HeroSection/HeroSection";
-import { FrameWrapperSubsection } from "./sections/About/About";
-import { GroupSubsection } from "./sections/GroupSubsection/GroupSubsection";
-import { SectionComponentNodeSubsection } from "./sections/Features/Features";
-import { ScrollProvider } from "../../contexts/ScrollContext";
+import { useLayoutEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-export const LandingPage = (): JSX.Element => {
+import { Header } from "./sections/GroupSubsection/GroupSubsection";
+import { Hero, type TourPreview } from "./sections/HeroSection/HeroSection";
+import { Highlights } from "./sections/NavigationSection/NavigationSection";
+import { Features } from "./sections/Features/Features";
+import { SchoolDay } from "./sections/WhyUs/WhyUs";
+import { About } from "./sections/About/About";
+import { Pricing } from "./sections/DemoCallToActionSection/DemoCallToActionSection";
+import { Footer } from "./sections/Footer/Footer";
+import DemoDialog from "../../components/DemoPortalLink";
+
+export function LandingPage() {
+  const { i18n, t } = useTranslation();
+  const [preview, setPreview] = useState<TourPreview>();
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [scene, setScene] = useState<{ chapter: string }>();
+  const language = i18n.resolvedLanguage ?? "fr";
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = i18n.dir(language);
+    document.title = t("title");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", t("description"));
+  }, [language, i18n, t]);
+  useLayoutEffect(() => {
+    const anchor = location.hash.slice(1);
+    if (anchor)
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  const requestDemo = () => setDemoOpen(true);
+  const home = () => setScene(undefined);
+  const play = (chapter: string) => setScene({ chapter });
   return (
-    <ScrollProvider>
-      <div className="bg-[#fffffe] w-full min-h-screen">
-        <div className="bg-pure-snow w-full  mx-auto relative space-y-8 md:space-y-12">
-          <div className="px-4 md:px-8 lg:px-12 py-4 md:pt-8 sticky top-0 z-10 bg-[#fffffe]">
-            <div className="flex justify-between items-center">
-              <GroupSubsection />
-            </div>
-          </div>
-
-          <div className="px-4 md:px-8 lg:px-12">
-            <FrameSubsection />
-          </div>
-          <div className="px-4 md:px-8 lg:px-12">
-            <FrameWrapperSubsection />
-          </div>
-
-          <div className="px-4 md:px-8 lg:px-12">
-            <DivWrapperSubsection />
-          </div>
-
-          <div className="px-4 md:px-8 lg:px-12">
-            <DivSubsection />
-          </div>
-
-          <div className="px-4 md:px-8 lg:px-12">
-            <SectionComponentNodeSubsection />
-          </div>
-
-          <div className="px-4 md:px-8 lg:px-12">
-            <Frame1Subsection />
-          </div>
-
-          <Frame2Subsection />
-        </div>
-      </div>
-    </ScrollProvider>
+    <>
+      <Header home={home} requestDemo={requestDemo} />
+      <main>
+        <Hero
+          preview={preview}
+          onPreview={setPreview}
+          scene={scene}
+          play={play}
+          home={home}
+          requestDemo={requestDemo}
+          covered={demoOpen}
+        />
+        <Highlights />
+        <Features play={play} />
+        <SchoolDay play={play} preview={preview} />
+        <About play={play} />
+        <Pricing requestDemo={requestDemo} />
+      </main>
+      <Footer home={home} />
+      {demoOpen && <DemoDialog onOpenChange={setDemoOpen} />}
+    </>
   );
-};
+}

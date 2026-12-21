@@ -1,27 +1,113 @@
 {
-  "title": "Fonctionnalités principales de",
-  "schoolName": "Forfellow",
-  "subtitle": "Forfellow réunit dans une seule application l’ensemble des outils nécessaires à la gestion et au suivi de la vie scolaire. Administrateurs, enseignants, parents et élèves disposent chacun de leur espace dédié, avec des fonctionnalités adaptées à leurs besoins : organisation des cours, suivi des notes et absences, communication en temps réel, facturation et rapports. Une solution complète, moderne et intuitive pour simplifier le quotidien de toute la communauté éducative.",
-  "adminSpace": {
-    "title": "Espace Admin",
-    "description": "Gérez les emplois, suivez les élèves et enseignants, contrôlez la facturation et accédez à des rapports détaillés."
+  "kicker": "Les espaces Forfellow",
+  "title": "Une école,",
+  "accent": "quatre espaces.",
+  "watch": "Voir en action",
+  "previous": "Image précédente",
+  "next": "Image suivante",
+  "enlarge": "Agrandir : {{title}}",
+  "admin": {
+    "name": "Direction",
+    "dashboard": {
+      "title": "Tableau de bord",
+      "description": "Suivez les effectifs, les présences et les paiements en un coup d’œil."
+    },
+    "schedule": {
+      "title": "Emploi du temps",
+      "description": "Générez les emplois du temps selon les salles, les classes et les disponibilités des enseignants."
+    },
+    "fees": {
+      "title": "Frais scolaires",
+      "description": "Distinguez les frais facturés, encaissés et en attente par période et par catégorie."
+    },
+    "invoice": {
+      "title": "Facturation et relances",
+      "description": "Suivez les règlements et programmez des rappels par notification, e-mail ou SMS."
+    },
+    "evaluation": {
+      "title": "Évaluations",
+      "description": "Vérifiez les moyennes par classe et repérez les notes qui restent à saisir."
+    },
+    "grades": {
+      "title": "Saisie des notes",
+      "description": "Retrouvez les épreuves, les notes et les moyennes de chaque élève dans le même tableau."
+    },
+    "forms": {
+      "title": "Formulaires sur mesure",
+      "description": "Créez vos formulaires d’inscription avec pièces jointes et signature."
+    },
+    "reports": {
+      "title": "Bulletins de notes",
+      "description": "Éditez les bulletins et relevés de notes, puis partagez-les avec les familles."
+    }
   },
-  "teacherSpace": {
-    "title": "Espace Enseignant",
-    "description": "Accédez à vos classes, saisissez les notes, partagez des ressources et communiquez facilement avec vos élèves et leurs parents."
+  "teacher": {
+    "name": "Enseignants",
+    "dashboard": {
+      "title": "Mes classes",
+      "description": "Retrouvez votre prochaine séance et faites l’appel directement sur votre téléphone."
+    },
+    "homework": {
+      "title": "Devoirs à la maison",
+      "description": "Partagez les consignes et les documents avec une classe ou quelques élèves."
+    },
+    "conduct": {
+      "title": "Vie de classe",
+      "description": "Consignez les encouragements, observations et mesures prises en classe."
+    },
+    "exams": {
+      "title": "Examens et notes",
+      "description": "Planifiez une épreuve, saisissez les notes et publiez les résultats."
+    },
+    "comments": {
+      "title": "Appréciations",
+      "description": "Rédigez une appréciation pour chaque élève avant la publication du bulletin."
+    }
   },
-  "studentSpace": {
-    "title": "Espace Élève",
-    "description": "Consultez vos cours, emploi du temps, résultats et restez connecté à votre école grâce à une interface simple et intuitive."
+  "parent": {
+    "name": "Parents",
+    "dashboard": {
+      "title": "Mes enfants",
+      "description": "Passez d’un enfant à l’autre pour consulter les dernières nouvelles de l’école."
+    },
+    "fees": {
+      "title": "Factures et paiements",
+      "description": "Consultez les prochaines échéances et vérifiez les paiements déjà effectués."
+    },
+    "conduct": {
+      "title": "Suivi du comportement",
+      "description": "Retrouvez les encouragements et les observations des enseignants."
+    },
+    "attendance": {
+      "title": "Présences et retards",
+      "description": "Recevez une alerte en cas d’absence ou de retard et consultez l’historique par matière."
+    },
+    "exams": {
+      "title": "Examens",
+      "description": "Consultez les dates des épreuves et les notes dès leur publication."
+    },
+    "reports": {
+      "title": "Résultats et bulletins",
+      "description": "Téléchargez les bulletins et relevés de votre enfant par trimestre."
+    }
   },
-  "parentSpace": {
-    "title": "Espace Parent",
-    "description": "Accédez aux notes, absences et emplois du temps, consultez les factures, échangez avec les enseignants."
-  },
-  "management": "Gestion",
-  "communication": "Communication",
-  "analytics": "Analytiques",
-  "security": "Sécurité",
-  "integration": "Intégration",
-  "support": "Support"
+  "student": {
+    "name": "Élèves",
+    "dashboard": {
+      "title": "Ma journée",
+      "description": "Retrouve tes cours, tes devoirs et les actualités de l’école au même endroit."
+    },
+    "messages": {
+      "title": "Messagerie",
+      "description": "Pose tes questions et partage des documents ou des messages vocaux."
+    },
+    "schedule": {
+      "title": "Emploi du temps",
+      "description": "Vérifie l’heure, la matière et la salle de ta prochaine séance."
+    },
+    "homework": {
+      "title": "Mes devoirs",
+      "description": "Consulte les consignes et les dates de rendu, puis coche les devoirs terminés."
+    }
+  }
 }

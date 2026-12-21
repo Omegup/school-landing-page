@@ -1,65 +1,33 @@
 {
-  "title": "Contactez-nous",
-  "subtitle": {
-    "part1": "Chez  ",
-    "part2": "forfellow",
-    "part3": ", nous croyons en une communication ouverte. Que vous ayez une question, besoin d'un devis, ou souhaitiez discuter d'un projet, nous sommes là pour vous aider. Contactez-nous et découvrez la puissance de notre expertise en gestion scolaire."
-  },
+  "title": "Parlons de votre école.",
   "form": {
     "labels": {
-      "fullName": "Nom complet",
-      "email": "Email",
-      "phone": "Numéro de téléphone",
-      "message": "Message"
-    },
-    "placeholders": {
-      "fullName": "Nom complet",
-      "email": "Email",
-      "phone": "Numéro de téléphone",
-      "message": "Votre message..."
+      "fullName": "Nom et prénom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "message": "Votre message"
     },
     "validation": {
-      "nameRequired": "Le nom complet est requis",
-      "nameMinLength": "Le nom doit contenir au moins 2 caractères",
-      "emailRequired": "L'email est requis",
-      "emailInvalid": "Adresse email invalide",
-      "phoneRequired": "Le numéro de téléphone est requis",
-      "phoneInvalid": "Numéro de téléphone invalide",
-      "messageRequired": "Le message est requis",
-      "messageMinLength": "Le message doit contenir au moins 10 caractères"
+      "name": "Indiquez votre nom complet.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "phone": "Indiquez un numéro de téléphone valide.",
+      "message": "Votre message doit contenir au moins 10 caractères."
     },
     "submit": {
       "send": "Envoyer le message",
-      "sending": "Envoi en cours..."
+      "sending": "Envoi…"
     },
     "messages": {
-      "success": "Message envoyé avec succès!",
-      "error": "Erreur lors de l'envoi du message. Veuillez réessayer.",
-      "networkError": "Erreur réseau. Veuillez vérifier votre connexion et réessayer.",
-      "serverError": "Erreur serveur. Veuillez réessayer plus tard.",
-      "validationError": "Veuillez remplir tous les champs requis correctement.",
-      "sending": "Envoi de votre message...",
-      "timeout": "Délai d'attente dépassé. Veuillez réessayer."
+      "success": "Merci, votre message a bien été envoyé.",
+      "error": "Envoi impossible. Réessayez ou contactez-nous directement par e-mail."
     }
   },
   "footer": {
-    "quickLinks": {
-      "title": "Liens rapides",
-      "home": "Accueil",
-      "about": "À propos",
-      "whyUs": "Pourquoi nous ?",
-      "features": "Fonctionnalités",
-      "pricing": "Tarification",
-      "contact": "Contact"
-    },
     "contact": {
-      "title": "Contactez-nous",
-      "address": "10, Cyber Park Zarzis, Medenine",
+      "address": "10, Cyber Park Zarzis, Médenine",
       "email": "contact@omegup.tn",
       "phone": "+216 28 827 941"
     },
-    "description": "Suivez Forfellow sur nos réseaux sociaux pour des mises à jour quotidiennes, des conseils et des inspirations liés à l'éducation et à la gestion scolaire. Partageons ensemble !",
-    "followUs": "Suivez-nous",
-    "poweredBy": "Powered by"
+    "poweredBy": "Développé par"
   }
 }

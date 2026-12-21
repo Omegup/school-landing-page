@@ -1,16 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { LandingPage } from "./screens/LandingPage/LandingPage";
-import { BrowserRouter } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
+import { LandingPage } from "./screens/LandingPage/LandingPage";
 
-createRoot(document.getElementById("app") as HTMLElement).render(
-  <StrictMode>
-    <I18nextProvider i18n={i18n}>
-      <BrowserRouter>
+const root = document.getElementById("app");
+if (root) {
+  createRoot(root).render(
+    <StrictMode>
+      <I18nextProvider i18n={i18n}>
         <LandingPage />
-      </BrowserRouter>
-    </I18nextProvider>
-  </StrictMode>
-);
+      </I18nextProvider>
+    </StrictMode>,
+  );
+}

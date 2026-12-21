@@ -1,11 +1,92 @@
 {
-  "demo": "Démo Gratuit",
-  "contact": "Nous contacter",
-  "getStarted": "Commencer",
-  "learnMore": "En savoir plus",
-  "yes": "Oui",
-  "no": "Non",
-  "loading": "Chargement...",
-  "error": "Erreur",
-  "success": "Succès"
+  "brand": "Forfellow",
+  "omegup": "Omegup",
+  "title": "Forfellow — Toute la vie scolaire dans une seule application",
+  "description": "Inscriptions, emplois du temps, présences, notes et facturation. Forfellow réunit la direction, les enseignants, les familles et les élèves sur le web et sur mobile.",
+  "languages": {
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "nav": {
+    "title": "Navigation principale",
+    "footer": "Liens utiles",
+    "home": "Forfellow — Accueil",
+    "top": "Retour en haut",
+    "features": "Fonctionnalités",
+    "why": "En pratique",
+    "about": "À propos",
+    "pricing": "Tarifs",
+    "contact": "Contact",
+    "demo": "Démo gratuite",
+    "language": "Langue",
+    "open": "Ouvrir le menu",
+    "close": "Fermer"
+  },
+  "facts": {
+    "spaces": {
+      "title": "{{count}} espaces",
+      "detail": "Pour toute la communauté"
+    },
+    "modules": {
+      "title": "{{count}} modules",
+      "detail": "De la classe à la comptabilité"
+    },
+    "devices": {
+      "title": "Web et mobile",
+      "detail": "Synchronisés en temps réel"
+    },
+    "languages": {
+      "title": "3 langues",
+      "detail": "Français, anglais et arabe"
+    }
+  },
+  "day": {
+    "kicker": "Une journée avec Forfellow",
+    "title": "Un cours déplacé ?",
+    "accent": "Les parents sont prévenus.",
+    "body": "Un retard, un cours déplacé, un devoir publié : les parents concernés reçoivent aussitôt une notification sur leur téléphone.",
+    "action": "Voir l’appel en classe",
+    "presences": {
+      "title": "Retard signalé",
+      "message": "{{name}} · Mathématiques · {{group}}",
+      "absent": "Absence signalée"
+    },
+    "horaire": {
+      "title": "Emploi du temps modifié",
+      "message": "Le cours d’anglais de vendredi passe à {{start}}."
+    },
+    "devoirs": {
+      "title": "Nouveau devoir",
+      "message": "Mathématiques · {{assignment}}"
+    }
+  },
+  "about": {
+    "kicker": "À propos",
+    "title": "Conçu à Zarzis, pour les écoles.",
+    "body": "Chez Omegup, nous avons créé Forfellow pour que les équipes scolaires consacrent moins de temps aux doubles saisies et plus de temps aux élèves.",
+    "audience": {
+      "question": "À qui s’adresse Forfellow ?",
+      "answer": "Aux écoles primaires, jardins d’enfants et clubs éducatifs. Chaque membre de la communauté dispose de son propre espace."
+    },
+    "setup": {
+      "question": "Comment se passe la mise en place ?",
+      "answer": "Notre équipe vous aide à configurer les classes, les emplois du temps et la facturation, puis accompagne vos équipes dans la prise en main."
+    },
+    "mobile": {
+      "question": "Les parents peuvent-ils suivre plusieurs enfants ?",
+      "answer": "Oui. Depuis le même compte, ils passent d’un enfant à l’autre pour consulter les devoirs, les présences, les notes et les factures."
+    },
+    "assistant": {
+      "question": "Que peut faire l’assistant IA ?",
+      "answer": "La direction peut demander « Qui est en 6ᵉ A ? » ou consulter les factures impayées. L’assistant présente les résultats dans un tableau avec des liens vers les fiches concernées."
+    }
+  },
+  "pricing": {
+    "kicker": "Tarifs",
+    "title": "Un tarif adapté à votre école.",
+    "body": "Indiquez-nous votre effectif et les modules souhaités. Nous vous préparons un devis personnalisé.",
+    "quote": "Demander un devis"
+  },
+  "contactLead": "Une question, un devis ou un projet pour votre établissement ? Parlez-en avec notre équipe."
 }
