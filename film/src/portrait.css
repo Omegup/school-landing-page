@@ -1,0 +1,436 @@
+/* The same shot in a tall banner: caption above the action, with the camera
+   following the phone's lower controls instead of shrinking the whole film. */
+@container (max-aspect-ratio: 6/5) {
+  .cinema .set {
+    --size: min(84cqw, 52cqh);
+    --actor: 50%;
+    --title: min(8.85cqw, 5.93cqh);
+    --sub: min(4.11cqw, 2.88cqh);
+    --travel: 59cqh;
+  }
+  .backdrop .ribbon {
+    transform: matrix(0, 0.56, -1.78, 0, 1920, 55);
+  }
+  .backdrop circle {
+    transform: translate(0, 30%);
+  }
+  .set .stamp {
+    inset-inline-start: 5%;
+    top: 3.56%;
+    font-size: clamp(14px, 3.75cqw, 2.95cqh);
+    gap: 2.36cqw;
+  }
+  .stamp .where {
+    padding-inline-start: 2.42cqw;
+    font-size: 0.83em;
+  }
+  .cinema .set .words,
+  .cinema .set .words:lang(ar) {
+    inset-inline-start: 5%;
+    inset-inline-end: auto;
+    width: 90%;
+    top: 10.4%;
+    transform: none;
+    text-align: center;
+  }
+  .words .line,
+  .words .line:lang(ar) {
+    margin-inline: auto;
+  }
+  .cinema .words p {
+    margin: 2.3cqh auto 0;
+    max-width: 86cqw;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .words .arrow,
+  .words .glints {
+    display: none;
+  }
+  .cinema .subject {
+    top: 66%;
+  }
+  .cinema .subject.crop {
+    top: 39%;
+  }
+  .cinema.shot-roll .subject {
+    width: min(82cqw, 41cqh);
+  }
+  :is(.shot-roll, .shot-marks) .phone .glass {
+    height: min(198cqw, 57.7cqh);
+  }
+  .shot-aps .subject,
+  .shot-family .subject,
+  .shot-message .subject,
+  .shot-work .subject,
+  .shot-reminder .subject {
+    width: min(91cqw, 70cqh);
+    left: 50%;
+  }
+  .cinema.shot-reminder .subject {
+    top: 65%;
+    width: min(93cqw, 66cqh);
+  }
+  .reminders {
+    padding: 3.5cqw;
+    font-size: 3.11cqw;
+  }
+  .reminders h3 {
+    font-size: 3.68cqw;
+  }
+  .reminder-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75cqw;
+  }
+  .trigger {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.02cqw;
+    padding: 2.67cqw;
+  }
+  .trigger header {
+    grid-column: 1/3;
+    grid-row: 1;
+    padding-inline-end: 34%;
+  }
+  .trigger header .icon {
+    width: 7cqw;
+    height: 7cqw;
+  }
+  .trigger .field {
+    font-size: 2.94cqw;
+    min-height: 8.72cqw;
+  }
+  .trigger .field > span {
+    font-size: 0.81em;
+  }
+  .trigger :is(.native, .success) {
+    grid-column: 2;
+    grid-row: 1;
+    width: 64%;
+    justify-self: end;
+    font-size: 2.64cqw;
+    min-height: 7.3cqw;
+  }
+  .reminders [role='switch'] span {
+    width: 8.8cqw;
+    padding: 0.7cqw;
+  }
+  .reminders [role='switch'] span:after {
+    width: 3.8cqw;
+  }
+  .channels {
+    height: 38cqw;
+  }
+  .shot-family .subject {
+    width: min(79cqw, 57cqh);
+  }
+  .shot-aps .subject {
+    width: min(94cqw, 91cqh);
+  }
+  .shot-aps .glints,
+  .shot-family .glints {
+    width: 9cqw;
+  }
+  .shot-schedule .wide-title {
+    top: 12%;
+    padding: 0 5%;
+  }
+  .wide-title {
+    font-size: min(7.5cqw, 6.55cqh);
+    line-height: 1.18;
+    top: 9%;
+  }
+  .week-wide {
+    width: min(95cqw, 97cqh);
+    top: 57%;
+  }
+  .week-focus h1 {
+    top: 13%;
+    font-size: 7.16cqw;
+    width: 86%;
+  }
+  .maths {
+    width: min(73%, 59cqh);
+  }
+  .shot-work .subject {
+    top: 69.5%;
+  }
+  .quarters {
+    width: min(33cqw, 20cqh);
+    inset-inline-start: auto;
+    left: 50%;
+    translate: -50% 0;
+    top: 118%;
+  }
+  .envelope {
+    inset-inline-start: auto;
+    inset-inline-end: 1%;
+    top: 112%;
+    width: min(17cqw, 12.4cqh);
+  }
+  .shot-edit .subject,
+  .shot-moved .subject:not(.crop) {
+    width: min(82cqw, 42cqh);
+    top: 69.5%;
+  }
+  :is(.shot-edit, .shot-moved) .set .words,
+  :is(.shot-edit, .shot-moved) .set .words:lang(ar) {
+    top: 8.65%;
+  }
+  .shot-edit .words p,
+  .shot-moved .words p {
+    font-size: min(3.69cqw, 2.63cqh);
+  }
+  .cinema .set .hours {
+    inset-inline-start: auto;
+    left: 50%;
+    width: max-content;
+    translate: -50% 0;
+    top: 109%;
+    font-size: min(7.92cqw, 4.6cqh);
+  }
+  .shot-edit .hours.precise:lang(fr),
+  .shot-moved .hours.precise:lang(fr) {
+    font-size: min(6.5cqw, 4.3cqh);
+  }
+  .shot-moved .subject.crop {
+    top: 43%;
+  }
+  .cinema.shot-posted .subject {
+    top: 39.55%;
+  }
+  .cinema.shot-story .subject {
+    width: min(82cqw, 43cqh);
+    top: 40%;
+  }
+  .museum {
+    font-size: 7.48cqw;
+  }
+  .cinema.shot-marks .subject {
+    width: min(82cqw, 47cqh);
+  }
+  .shot-published .set .words,
+  .shot-published .set .words:lang(ar) {
+    top: 6.5%;
+    font-size: min(19cqw, 13.5cqh);
+  }
+  .shot-published .subject {
+    width: min(87cqw, 66cqh);
+    top: 65.5%;
+  }
+  .shot-reports .wide-title {
+    font-size: min(7.38cqw, 6.5cqh);
+    top: 7%;
+  }
+  .pair {
+    flex-direction: column;
+    gap: 0;
+    top: 51%;
+    width: 100%;
+    left: 0;
+  }
+  .pair > div,
+  .pair .documents {
+    width: min(78cqw, 55cqh);
+  }
+  .pair .arrow,
+  .pair .arrow:lang(ar) {
+    width: 5.8cqh;
+    height: 6.7cqh;
+    scale: none;
+    rotate: 90deg;
+  }
+  .maths .arrow {
+    display: none;
+  }
+  .delivery {
+    font-size: min(4.29cqw, 3.43cqh);
+    bottom: 7.52%;
+  }
+  .shot-report .subject {
+    width: min(78cqw, 53.5cqh);
+    top: 68.6%;
+  }
+  .preview .marks-table tbody tr:first-child,
+  .preview .marks-table:lang(ar) tbody tr:first-child {
+    transform-origin: center;
+  }
+  .shot-invoice .wide-title {
+    padding-inline: 9%;
+    font-size: min(7.5cqw, 5.65cqh);
+    top: 8.5%;
+  }
+  .magnify {
+    inset-inline-end: -1cqw;
+  }
+  .statement {
+    width: min(77cqw, 95cqh);
+    top: 46%;
+  }
+  .invoice-actions {
+    gap: 2cqw;
+    bottom: 15.2%;
+    flex-wrap: wrap;
+  }
+  .invoice-actions button {
+    font-size: min(3.23cqw, 2.86cqh);
+  }
+  .shot-payment .wide-title {
+    font-size: min(7.58cqw, 6.6cqh);
+    top: 17%;
+    padding: 0 8%;
+  }
+  .receipt {
+    width: min(90cqw, 100cqh);
+    top: 58.7%;
+  }
+  .shot-assistant .wide-title {
+    top: 16%;
+    font-size: min(8.45cqw, 6.5cqh);
+  }
+  .conversation {
+    left: 50% !important;
+    top: 54% !important;
+    width: min(93cqw, 90cqh) !important;
+  }
+  .conversation.answered {
+    top: 53% !important;
+    width: min(90cqw, 60cqh) !important;
+  }
+  .balance {
+    top: 4%;
+    text-align: center;
+    width: 96%;
+    inset-inline-start: 2%;
+  }
+  .balance h1 {
+    margin-inline: auto;
+    font-size: min(14.37cqw, 10cqh);
+  }
+  .balance p {
+    font-size: min(4.51cqw, 3.56cqh);
+  }
+  .balance .underline {
+    height: 1.94cqw;
+    bottom: -2.5cqw;
+  }
+  .shot-assistant .suggestions {
+    bottom: 6.9%;
+    left: 4%;
+    right: 4%;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.36cqw;
+  }
+  .shot-assistant .suggestions button {
+    font-size: min(2.95cqw, 1.88cqh);
+  }
+  .fiction {
+    bottom: 2.5%;
+    font-size: min(2.91cqw, 2cqh);
+  }
+  .desk {
+    width: min(96cqw, 96cqh);
+  }
+  .shot-dashboard .wide-title {
+    padding: 0 7%;
+    top: 9.5%;
+    font-size: min(7.5cqw, 5.9cqh);
+  }
+  .motto {
+    width: 96%;
+    top: 13.97%;
+  }
+  .motto h1 {
+    font-size: min(7.71cqw, 5.63cqh);
+  }
+  .motto p {
+    font-size: min(3.33cqw, 2.85cqh);
+    margin-top: 1.9cqh;
+  }
+  .motto .glints {
+    inset-inline-end: 2%;
+    top: 70%;
+  }
+  .shot-community .desk {
+    top: 39.5%;
+    width: min(96cqw, 85cqh);
+  }
+  .handset {
+    width: min(41cqw, 29cqh);
+    top: 60%;
+    left: 7.8%;
+  }
+  .handset.moments {
+    left: auto;
+    right: 7.8%;
+    top: 57%;
+  }
+  .closing h1 {
+    font-size: 15cqw;
+  }
+  .closing p {
+    font-size: 4.8cqw;
+    margin: 5cqw 8cqw;
+    line-height: 1.41;
+    text-wrap: balance;
+  }
+  .request {
+    font-size: 3.9cqw;
+  }
+  .hand svg {
+    width: 6.7cqw;
+  }
+  .hand.touch b {
+    width: 9cqw;
+    height: 9cqw;
+  }
+  .hand i {
+    width: 14cqw;
+    height: 14cqw;
+  }
+}
+@container (min-aspect-ratio: 4/5) and (max-aspect-ratio:6/5) {
+  .cinema .words p {
+    max-width: 70cqw;
+  }
+  .cinema .set .words {
+    top: 9%;
+  }
+  .cinema .set .stamp {
+    top: 2%;
+  }
+  .shot-work .subject {
+    width: 62cqh;
+  }
+  .shot-message .subject,
+  .cinema.shot-reminder .subject {
+    width: 59cqh;
+  }
+  .shot-marks .subject.crop {
+    top: 35%;
+  }
+  .shot-invoice .statement {
+    width: min(67cqh, 77cqw);
+  }
+  .shot-invoice .invoice-actions {
+    bottom: 8%;
+  }
+  .shot-invoice .wide-title {
+    top: 6%;
+  }
+  .shot-edit .subject {
+    width: 41cqh;
+    top: 70%;
+  }
+  .handset,
+  .handset.moments {
+    left: 13%;
+  }
+  .handset.moments {
+    left: auto;
+    right: 13%;
+  }
+}

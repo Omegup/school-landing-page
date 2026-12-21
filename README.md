@@ -1,12 +1,9 @@
 # Forfellow
 
-The homepage builds the interactive tour from the `school-demo` checkout.
-By default it looks in `../reserve/school-demo`. Set `FORFELLOW_DEMO_DIR` to
-the checkout's absolute path for a different layout, including CI.
+The interactive tour is the source in `film/`; `pnpm dev` and `pnpm build` build it into `public/tour/`.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --dir "${FORFELLOW_DEMO_DIR:-../reserve/school-demo}" install --frozen-lockfile
 pnpm dev
 ```
 

@@ -1,0 +1,78 @@
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+}
+dialog::backdrop {
+  background: #091f48a1;
+  backdrop-filter: blur(6px);
+}
+.contact {
+  width: min(90vw, 470px);
+}
+.contact section {
+  padding: 36px;
+  display: grid;
+  gap: 19px;
+}
+.contact .brand {
+  font-size: 21px;
+}
+.contact .close {
+  position: absolute;
+  inset-inline-end: 20px;
+  top: 21px;
+  font-size: 14px;
+}
+.contact h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin-block: 15px -10px;
+}
+.lightbox {
+  width: min(92vw, 1230px);
+  max-height: 94svh;
+  overflow: hidden;
+}
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.lightbox-top strong {
+  margin-inline-end: auto;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lightbox-top button {
+  flex-shrink: 0;
+}
+.zoom-area {
+  overflow: auto;
+  max-height: calc(94svh - 69px);
+  text-align: center;
+}
+.document-surface {
+  width: 100%;
+  container-type: inline-size;
+  text-align: start;
+  color: #273650;
+  line-height: 1.5;
+  user-select: text;
+}
+.zoom-area > .document-surface {
+  max-width: 118svh;
+  margin: auto;
+  cursor: zoom-in;
+}
+.zoom-area > .document-surface.report {
+  max-width: 75svh;
+}
+.zoom-area.zoomed > .document-surface {
+  min-width: max(125%, 1050px);
+  cursor: zoom-out;
+}
