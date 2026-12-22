@@ -37,8 +37,6 @@
 }
 .week {
   padding: 1.6cqw;
-  border-radius: 1.25cqw;
-  border: 1px solid #e2f1ff;
 }
 .week p {
   display: flex;
