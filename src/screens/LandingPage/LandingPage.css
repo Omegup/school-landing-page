@@ -193,9 +193,11 @@ a.site-button:hover {
 
 /* The opener and film share a viewport, so the page stays still on the cut. */
 .hero {
+  --hero-gap: 12px;
   position: relative;
   isolation: isolate;
-  margin-inline: auto;
+  margin: var(--hero-gap) auto 0;
+  scroll-margin-top: var(--hero-gap);
   width: min(1480px, 96%);
   height: clamp(490px, min(49vw, 100svh - var(--header) - 52px), 750px);
   overflow: hidden;
@@ -1353,6 +1355,7 @@ body .image-dialog {
     --header: 68px;
   }
   .hero {
+    --hero-gap: 6px;
     width: min(96%, 660px);
     height: clamp(500px, min(100svh - var(--header) - 12px, 171vw), 860px);
     border-radius: 22px;
@@ -1699,6 +1702,7 @@ body .image-dialog {
     --header: 56px;
   }
   .hero {
+    --hero-gap: 4px;
     width: 96%;
     height: max(244px, 100svh - var(--header) - 8px);
   }

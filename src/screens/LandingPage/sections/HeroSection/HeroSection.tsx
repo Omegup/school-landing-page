@@ -66,9 +66,8 @@ export function Hero({
         return;
       }
       if (data === "tour:demo") requestDemo();
-      if (data === "tour:home" || data === "tour:ended") {
-        // Otherwise the cover's countdown would start the film again.
-        setPaused(true);
+      if (data === "tour:home" || data === "tour:reload") {
+        setPaused(data === "tour:home");
         home();
       }
     }
@@ -232,32 +231,30 @@ export function Hero({
               </>
             )}
           </div>
-          <button
-            type="button"
-            className="cover-pause"
-            onClick={() => setPaused(!paused)}
-            aria-label={t(paused ? "resume" : "pause")}
-            title={t(paused ? "resume" : "pause")}
-          >
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <circle
-                cx="20"
-                cy="20"
-                r="18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                pathLength="100"
-                strokeDasharray="100"
-                onAnimationEnd={start}
-              />
-            </svg>
-            {paused ? (
-              <Play size={13} fill="currentColor" />
-            ) : (
+          {!paused && (
+            <button
+              type="button"
+              className="cover-pause"
+              onClick={() => setPaused(true)}
+              aria-label={t("pause")}
+              title={t("pause")}
+            >
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  pathLength="100"
+                  strokeDasharray="100"
+                  onAnimationEnd={start}
+                />
+              </svg>
               <Pause size={13} fill="currentColor" />
-            )}
-          </button>
+            </button>
+          )}
         </div>
       )}
     </section>

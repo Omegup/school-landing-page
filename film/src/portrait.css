@@ -377,8 +377,8 @@
     line-height: 1.41;
     text-wrap: balance;
   }
-  .request {
-    font-size: 3.9cqw;
+  .closing-actions {
+    font-size: clamp(14px, 3.9cqw, 24px);
   }
   .hand svg {
     width: 6.7cqw;

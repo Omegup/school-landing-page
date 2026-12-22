@@ -42,7 +42,7 @@ const poster: Record<Step, number> = {
   assistant: 97.95,
   dashboard: 104.45,
   community: 108.5,
-  closing: 114.3,
+  closing: duration,
 }
 const startChapter = () => chapters.find((chapter) => chapter.id === location.hash.slice(1))?.key
 export const embedded = parent !== window && new URLSearchParams(location.search).has('embed')
@@ -107,15 +107,11 @@ export function usePlayback(select: (lang: Language) => void) {
     const from = performance.now()
     function update(now: number) {
       const t = start + Math.max(0, (now - from) / 1000)
-      if (stopAt.current !== undefined && t >= stopAt.current) {
-        display(stopAt.current)
+      const end = stopAt.current ?? duration
+      if (t >= end) {
+        display(end)
         stopAt.current = undefined
         setPlaying(false)
-        return
-      }
-      if (t >= duration) {
-        go(0)
-        if (embedded) parent.postMessage('tour:ended', location.origin)
         return
       }
       display(t)
@@ -362,7 +358,12 @@ export function Controls({
   const [open, setOpen] = useState(false)
   const home = t('Retour à l’accueil', 'Back to home', 'العودة إلى البداية')
   const label = t('Chapitres', 'Chapters', 'الفصول')
-  const play = playing ? t('Pause', 'Pause', 'إيقاف مؤقت') : t('Lecture', 'Play', 'تشغيل')
+  const ended = time >= duration
+  const play = ended
+    ? t('Revoir la visite', 'Replay tour', 'إعادة العرض')
+    : playing
+      ? t('Pause', 'Pause', 'إيقاف مؤقت')
+      : t('Lecture', 'Play', 'تشغيل')
   useEffect(() => {
     if (!open) return
     menu.current
@@ -399,7 +400,7 @@ export function Controls({
           aria-label={play}
           title={play + ' · ' + t('Espace', 'Space', 'مسافة')}
         >
-          <Icon name={playing ? 'Pause' : 'Play'} />
+          <Icon name={ended ? 'Replay' : playing ? 'Pause' : 'Play'} />
         </button>
         <button
           onClick={() => skip(1)}

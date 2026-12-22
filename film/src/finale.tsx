@@ -3,7 +3,7 @@ import { Alerts } from './mobile'
 import { embedded } from './player'
 import { Glints, Rays, Stamp, Underline, colors, enter } from './motion'
 import { Dashboard, StoryPhone } from './overview'
-import { ease, rise, type Props } from './tour'
+import { duration, ease, rise, type Props } from './tour'
 import { Brand, Icon, Phone, useLabel } from './ui'
 
 export function Office(props: Props) {
@@ -80,11 +80,16 @@ export function Community(props: Props) {
   )
 }
 
-export function Closing({ time }: Props) {
+export function Closing({ time, go }: Props) {
   const s = time - 111,
     t = useLabel()
   const dialog = useRef<HTMLDialogElement>(null)
-  const title = t('Demandez une démo', 'Request a demo', 'اطلب عرضًا')
+  const title = t('Demander une démo', 'Request a demo', 'اطلب عرضًا')
+  const reload = t(
+    'Retour à l’accueil avec lecture automatique',
+    'Return home with autoplay',
+    'العودة إلى البداية مع التشغيل التلقائي',
+  )
   return (
     <div className="closing">
       <h1 style={{ transform: `scale(${0.82 + 0.18 * rise(s, 0, 1.23)})`, opacity: rise(s) }}>
@@ -97,25 +102,43 @@ export function Closing({ time }: Props) {
           'تطبيق واحد لكلّ الحياة المدرسية.',
         )}
       </p>
-      <button
-        className="request"
-        style={enter(s, 1.39, 40)}
-        onClick={() => {
-          if (embedded) parent.postMessage('tour:demo', location.origin)
-          else dialog.current?.showModal()
-        }}
-      >
-        {title}{' '}
-        {!embedded && (
-          <>
-            {t('sur', 'on', 'على')}{' '}
-            <strong>
-              forfellow.net
-              <Underline t={s - 1.91} />
-            </strong>
-          </>
+      <div className="closing-actions" style={enter(s, 1.39, 40)}>
+        <button
+          className="request"
+          onClick={() => {
+            if (embedded) parent.postMessage('tour:demo', location.origin)
+            else dialog.current?.showModal()
+          }}
+        >
+          {title}
+          {embedded ? (
+            <Icon name="ArrowRight4" />
+          ) : (
+            <>
+              {' '}
+              {t('sur', 'on', 'على')}{' '}
+              <strong>
+                forfellow.net
+                <Underline t={s - 1.91} />
+              </strong>
+            </>
+          )}
+        </button>
+        <Rays t={s - 1.85} />
+        {time >= duration && (
+          <button
+            className="reload"
+            aria-label={reload}
+            title={reload}
+            onClick={() => {
+              if (embedded) parent.postMessage('tour:reload', location.origin)
+              else go(0, true)
+            }}
+          >
+            <Icon name="Refresh" />
+          </button>
         )}
-      </button>
+      </div>
       <dialog
         className="contact"
         aria-label={title}
