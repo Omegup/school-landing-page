@@ -280,7 +280,8 @@ type Action = Pick<Props, 'step' | 'time' | 'data' | 'edits' | 'live'>
 function gestures({ step, data, edits, live }: Action) {
   const targets: Partial<Record<Step, Hit[]>> = {
     form: [
-      [taps.level, '.enrol .pick button', 'touch'],
+      [taps.openLevel, '.enrol .pick button', 'touch'],
+      [taps.level, '.enrol .pick li[data-active]', 'touch'],
       [taps.submit, '.enrol .native', 'touch'],
     ],
     aps: [

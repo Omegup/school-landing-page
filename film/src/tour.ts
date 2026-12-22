@@ -57,7 +57,8 @@ export const wipes: [number, string][] = [
   [105, '#35a7ff'],
 ]
 export const taps = {
-  level: 2.75,
+  openLevel: 2.45,
+  level: 3.32,
   submit: 4.25,
   block: 11.45,
   prefer: 12.55,
@@ -320,6 +321,7 @@ export function frame(time: number, edits: Edits, lang: Language, live: Edits = 
     rtl,
     name: first.trim(),
     student: `${first.trim()} ${last.trim()}`,
+    previewLevel: time >= taps.openLevel && time < taps.level ? level : undefined,
     level: live.level ?? (time >= taps.level ? level : 0),
     group,
     preferred: live.preferred ?? toggle(edits.preferred, taps.prefer),

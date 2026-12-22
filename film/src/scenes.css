@@ -103,6 +103,9 @@
   color: #253444;
   text-align: start;
 }
+.enrol .pick :is(button, li) {
+  outline: none;
+}
 
 .field:focus-within,
 .writing,

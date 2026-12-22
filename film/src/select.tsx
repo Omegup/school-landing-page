@@ -10,6 +10,7 @@ type Props<V extends string | number> = {
   label: string
   // What the closed control shows; defaults to the selected choice.
   shown?: ReactNode
+  preview?: V
   up?: boolean
   required?: boolean
   invalid?: boolean
@@ -23,6 +24,7 @@ export function Select<V extends string | number>({
   onChange,
   label,
   shown,
+  preview,
   up,
   required,
   invalid,
@@ -30,9 +32,12 @@ export function Select<V extends string | number>({
 }: Props<V>) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
-  const [open, setOpen] = useState(false)
+  const [manualOpen, setOpen] = useState(false)
+  const open = manualOpen || preview !== undefined
   const selected = choices.findIndex((choice) => choice.value === value)
-  const [active, setActive] = useState(Math.max(selected, 0))
+  const [highlight, setActive] = useState(Math.max(selected, 0))
+  const active =
+    preview === undefined ? highlight : choices.findIndex((choice) => choice.value === preview)
 
   useEffect(() => {
     if (!open) return
@@ -71,7 +76,15 @@ export function Select<V extends string | number>({
   }
 
   return (
-    <div className="pick" ref={root} data-up={up ? '' : undefined}>
+    <div
+      className="pick"
+      ref={root}
+      data-up={up ? '' : undefined}
+      // A pointer press pauses playback. Keep the list mounted until the click lands.
+      onPointerDown={() => {
+        if (preview !== undefined) setOpen(true)
+      }}
+    >
       <button
         type="button"
         role="combobox"

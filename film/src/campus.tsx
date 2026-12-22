@@ -5,7 +5,7 @@ import { ease, pop, rise, taps, type Props } from './tour'
 import { Select } from './select'
 import { Face, Icon, Panel, Phone, useLabel } from './ui'
 
-export function Enrolment({ time, data, change, submit, errors, live }: Props) {
+export function Enrolment({ time, playing, data, change, submit, errors, live }: Props) {
   const t = useLabel()
   const sent = time >= taps.submit && !Object.keys(live).length
   const scale = 1 + 0.055 * (1 - rise(time, 0, 1.45)) + 0.031 * ease(time, 2.75, 4)
@@ -73,7 +73,9 @@ export function Enrolment({ time, data, change, submit, errors, live }: Props) {
                     </small>
                   )}
                 </label>
-                <label className={'field' + (time >= 1.15 && time < 2.68 ? ' writing' : '')}>
+                <label
+                  className={'field' + (time >= 1.15 && time < taps.openLevel ? ' writing' : '')}
+                >
                   <span>
                     {t('Prénom', 'First name', 'الاسم')}
                     <b>*</b>
@@ -96,19 +98,27 @@ export function Enrolment({ time, data, change, submit, errors, live }: Props) {
                     </small>
                   )}
                 </label>
-                <label className={'field' + (time >= 2.68 && time < 3.34 ? ' selecting' : '')}>
+                <label
+                  className={
+                    'field' + (time >= taps.openLevel && time < taps.level ? ' selecting' : '')
+                  }
+                >
                   <span>
                     {t('Niveau', 'Grade', 'المستوى')}
                     <b>*</b>
                   </span>
                   <Select
                     required
+                    up
+                    preview={playing ? data.previewLevel : undefined}
                     invalid={!!errors.level}
                     describedBy={errors.level && 'level-error'}
                     label={t('Niveau', 'Grade', 'المستوى')}
                     value={level || undefined}
                     choices={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: grade(n) }))}
-                    onChange={(value) => change({ level: value })}
+                    onChange={(value) =>
+                      change({ level: value }, data.previewLevel ? taps.level : undefined)
+                    }
                   />
                   {errors.level && (
                     <small className="issue" id="level-error">
