@@ -371,7 +371,7 @@
   bottom: 3%;
 }
 .invoice-actions button,
-.pay-action select {
+.pay-action .pick > button {
   display: flex;
   align-items: center;
   gap: 0.62em;
@@ -663,7 +663,7 @@
   margin-top: 2.9cqw;
   gap: 2.23cqw;
 }
-.pay-action select {
+.pay-action .pick {
   font-size: 3.06cqw;
   flex: 1;
 }

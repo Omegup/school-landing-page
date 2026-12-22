@@ -1,5 +1,6 @@
 import { tutor } from './cast'
 import { cuts, l, originalSlot, rise, taps, useTranslate, type Props } from './tour'
+import { Select } from './select'
 import { DocumentPreview, Face, Icon, useLabel } from './ui'
 
 export const subjects = [
@@ -334,34 +335,21 @@ export function LessonEditor({ time, data, live, edits, change, submit, cancel }
           <div className="time-field">
             <span>{hours}</span>
             <div dir="ltr">
-              <select
-                aria-label={hours}
+              <Select
+                label={hours}
                 value={hour}
-                onChange={(e) =>
-                  setStart(
-                    Number(e.target.value) * 60 + minutes,
-                    hour !== Math.floor(from.start / 60),
-                  )
+                choices={[9, 12, 13, 14, 15, 16].map((hour) => ({ value: hour, label: hour }))}
+                onChange={(hour) =>
+                  setStart(hour * 60 + minutes, hour !== Math.floor(from.start / 60))
                 }
-              >
-                {[9, 12, 13, 14, 15, 16].map((hour) => (
-                  <option key={hour}>{hour}</option>
-                ))}
-              </select>
+              />
               :
-              <select
-                aria-label={t('Minutes', 'Minutes', 'الدقائق')}
+              <Select
+                label={t('Minutes', 'Minutes', 'الدقائق')}
                 value={minutes}
-                onChange={(e) =>
-                  setStart(hour * 60 + Number(e.target.value), minutes !== from.start % 60)
-                }
-              >
-                {[0, 15, 30, 45].map((min) => (
-                  <option key={min} value={min}>
-                    {pad(min)}
-                  </option>
-                ))}
-              </select>
+                choices={[0, 15, 30, 45].map((min) => ({ value: min, label: pad(min) }))}
+                onChange={(min) => setStart(hour * 60 + min, minutes !== from.start % 60)}
+              />
             </div>
           </div>
           <div className="time-field">

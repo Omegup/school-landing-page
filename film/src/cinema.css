@@ -32,7 +32,6 @@ body {
 }
 input,
 textarea,
-select,
 button {
   font: inherit;
   color: inherit;
@@ -45,7 +44,6 @@ button {
 }
 button,
 a,
-select,
 input[type='checkbox'] {
   cursor: pointer;
   touch-action: manipulation;
@@ -57,7 +55,6 @@ button:disabled {
 }
 button:focus-visible,
 a:focus-visible,
-select:focus-visible,
 .language:focus-within {
   outline: 3px solid #699cff;
   outline-offset: 2px;
@@ -491,7 +488,6 @@ h1:lang(ar):not([dir='ltr']) {
   height: 20px;
   margin-top: -10px;
   z-index: 2;
-  direction: ltr;
 }
 .track {
   position: absolute;
@@ -515,6 +511,12 @@ h1:lang(ar):not([dir='ltr']) {
   height: 100%;
   background: var(--blue);
   transform-origin: left;
+}
+.rail:dir(rtl) .track i {
+  transform-origin: right;
+}
+.rail:dir(rtl) .track span:not(:last-child) {
+  clip-path: inset(0 0 0 clamp(1px, 0.2vw, 3px) round 3px);
 }
 .rail b {
   position: absolute;
@@ -561,7 +563,7 @@ h1:lang(ar):not([dir='ltr']) {
 .rail output {
   position: absolute;
   bottom: calc(100% + 5px);
-  transform: translateX(-50%);
+  translate: -50%;
   font-size: 12px;
   font-weight: 500;
   background: #0e2648f2;
@@ -679,7 +681,7 @@ h1:lang(ar):not([dir='ltr']) {
   color: var(--blue);
 }
 .settings {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .language {
   position: relative;
@@ -688,13 +690,6 @@ h1:lang(ar):not([dir='ltr']) {
   gap: 5px;
   padding-inline: 9px;
   border-radius: 9px;
-}
-.language select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
 }
 .sound[aria-busy='true'] {
   opacity: 0.5;
@@ -753,4 +748,77 @@ h1:lang(ar):not([dir='ltr']) {
   .position {
     display: none;
   }
+}
+.rail:dir(rtl) b,
+.rail:dir(rtl) output {
+  translate: 50% var(--lift, -50%);
+}
+.rail:dir(rtl) output {
+  --lift: 0;
+}
+/* Directional glyphs point the way the reading direction goes. */
+.transport:dir(rtl) .icon {
+  scale: -1 1;
+}
+.pick {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.pick > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  width: 100%;
+  text-align: start;
+  background: none;
+}
+.pick > button .icon {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+}
+.pick ul {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.3em);
+  inset-inline-start: 0;
+  min-width: 100%;
+  max-height: 24em;
+  overflow: auto;
+  margin: 0;
+  padding: 0.3em;
+  list-style: none;
+  background: #fff;
+  color: #1c3552;
+  border: 1px solid #d8e6f5;
+  border-radius: 0.8em;
+  box-shadow: 0 0.6em 1.6em #0e264822;
+  text-align: start;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+.pick[data-up] ul {
+  top: auto;
+  bottom: calc(100% + 0.3em);
+}
+.pick li {
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.55em 0.9em;
+  border-radius: 0.55em;
+}
+.pick li[data-active] {
+  background: #eff5fe;
+  color: var(--blue);
+}
+.pick li[aria-selected='true'] {
+  font-weight: 700;
+}
+.language .pick ul {
+  inset-inline: auto 0;
+}
+.language .pick > button {
+  gap: 5px;
 }

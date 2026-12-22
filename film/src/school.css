@@ -360,7 +360,7 @@
   font-size: 3.4cqw;
   font-weight: 600;
 }
-.time-field select,
+.time-field .pick button,
 .time-field b {
   background: white;
   color: #29354a;
@@ -373,7 +373,17 @@
   appearance: none;
   min-width: 0;
 }
-.time-field select:hover {
+.time-field .pick {
+  flex: 1;
+}
+.time-field .pick button {
+  justify-content: center;
+  text-align: center;
+}
+.time-field .pick .icon {
+  display: none;
+}
+.time-field .pick button:hover {
   color: var(--blue);
   background: #eff7ff;
 }

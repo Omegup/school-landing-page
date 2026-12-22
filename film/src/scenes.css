@@ -93,7 +93,7 @@
   margin-inline-start: 0.3em;
 }
 .field input,
-.field select,
+.field .pick,
 .assistant input,
 .assignment input,
 .assignment textarea,
@@ -103,9 +103,7 @@
   color: #253444;
   text-align: start;
 }
-.field select {
-  appearance: none;
-}
+
 .field:focus-within,
 .writing,
 .selecting,

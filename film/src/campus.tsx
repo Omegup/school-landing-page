@@ -2,6 +2,7 @@ import { mother, pupil, school, tutor } from './cast'
 import { Arrow, Caption, Glints, Rays, colors, enter } from './motion'
 import { Availability, LessonEditor, Timetable, clock, frenchTime, interval } from './planning'
 import { ease, pop, rise, taps, type Props } from './tour'
+import { Select } from './select'
 import { Face, Icon, Panel, Phone, useLabel } from './ui'
 
 export function Enrolment({ time, data, change, submit, errors, live }: Props) {
@@ -100,20 +101,15 @@ export function Enrolment({ time, data, change, submit, errors, live }: Props) {
                     {t('Niveau', 'Grade', 'المستوى')}
                     <b>*</b>
                   </span>
-                  <select
+                  <Select
                     required
-                    aria-invalid={!!errors.level}
-                    aria-describedby={errors.level && 'level-error'}
-                    value={level || ''}
-                    onChange={(e) => change({ level: Number(e.target.value) })}
-                  >
-                    <option value=""></option>
-                    {[1, 2, 3, 4, 5, 6].map((n) => (
-                      <option key={n} value={n}>
-                        {grade(n)}
-                      </option>
-                    ))}
-                  </select>
+                    invalid={!!errors.level}
+                    describedBy={errors.level && 'level-error'}
+                    label={t('Niveau', 'Grade', 'المستوى')}
+                    value={level || undefined}
+                    choices={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: grade(n) }))}
+                    onChange={(value) => change({ level: value })}
+                  />
                   {errors.level && (
                     <small className="issue" id="level-error">
                       {errors.level}

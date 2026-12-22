@@ -23,7 +23,7 @@ html body {
   width: min(1260px, 100% - 2 * var(--gutter));
 }
 body :is(a, button, summary, select):focus-visible,
-.site-language:focus-within {
+.site-language:has(:focus-visible) {
   outline: 3px solid #539dff;
   outline-offset: 4px;
 }
@@ -142,12 +142,44 @@ a.site-button:hover {
   font-weight: 650;
   border-radius: 8px;
 }
-.site-language select {
-  cursor: pointer;
+.site-language > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline: 6px;
+  border-radius: 8px;
+  font: inherit;
+}
+.site-language ul {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
+  z-index: 60;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  color: #102645;
+  border: 1px solid #d8e6f5;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px #0e264826;
+  font-weight: 600;
+}
+.site-language li {
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: start;
+}
+.site-language li[data-active] {
+  background: #eff5fe;
+  color: var(--action);
+}
+.site-language li[aria-selected="true"] {
+  font-weight: 800;
 }
 .site-header .site-button {
   min-height: 43px;
@@ -1693,4 +1725,7 @@ body .image-dialog {
   body :is(button, a, summary, svg) {
     transition: none;
   }
+}
+.lucide-play:dir(rtl) {
+  scale: -1 1;
 }

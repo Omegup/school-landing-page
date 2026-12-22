@@ -15,6 +15,7 @@ import {
   type Language,
   type Step,
 } from './tour'
+import { Select } from './select'
 import { Icon, useLabel } from './ui'
 
 // A paused chapter jump lands on its usable frame, not in the middle of a wipe.
@@ -285,7 +286,7 @@ function Timeline({ time, go, playing, chapter }: Playback) {
   const title = t('Position dans la visite', 'Tour position', 'موضع العرض')
   const aria = `${translate(chapters[chapter].label)} · ${timeLabel(time)}`
   return (
-    <div className="rail" dir="ltr">
+    <div className="rail">
       <div className="track">
         {chapters.map(({ key }, i) => {
           const start = cuts[key],
@@ -305,7 +306,7 @@ function Timeline({ time, go, playing, chapter }: Playback) {
           )
         })}
       </div>
-      <b style={{ left: `${(100 * time) / duration}%` }} />
+      <b style={{ insetInlineStart: `${(100 * time) / duration}%` }} />
       <input
         type="range"
         min={0}
@@ -316,7 +317,8 @@ function Timeline({ time, go, playing, chapter }: Playback) {
         aria-valuetext={aria}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
-          preview(Math.min(duration, Math.max(0, ((e.clientX - r.x) * duration) / r.width)))
+          const from = e.currentTarget.matches(':dir(rtl)') ? r.right - e.clientX : e.clientX - r.x
+          preview(Math.min(duration, Math.max(0, (from * duration) / r.width)))
         }}
         onPointerLeave={() => preview(undefined)}
         onPointerDown={(e) => {
@@ -336,7 +338,7 @@ function Timeline({ time, go, playing, chapter }: Playback) {
         onChange={(e) => go(e.currentTarget.valueAsNumber)}
       />
       {hover !== undefined && (
-        <output style={{ left: `clamp(95px,${(100 * hover) / duration}%,100% - 95px)` }}>
+        <output style={{ insetInlineStart: `clamp(95px,${(100 * hover) / duration}%,100% - 95px)` }}>
           {timeLabel(hover)} · {translate(chapters[chapterAt(hover)].label)}
         </output>
       )}
@@ -382,7 +384,7 @@ export function Controls({
     }
   }, [open])
   return (
-    <footer className="controls" dir="ltr">
+    <footer className="controls" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <Timeline {...player} />
       <div className="transport">
         <button
@@ -458,22 +460,20 @@ export function Controls({
             <Icon name="Home" />
           </button>
         ) : (
-          <label className="language">
-            <span>{language.toUpperCase()}</span>
-            <Icon name="ArrowDown" />
-            <select
+          <div className="language">
+            <Select
+              up
               value={language}
-              aria-label={t('Langue', 'Language', 'اللغة')}
-              onChange={(e) => {
-                const lang = languages.find((x) => x === e.target.value)
-                if (lang) select(lang)
-              }}
-            >
-              <option value="fr">Français</option>
-              <option value="en">English</option>
-              <option value="ar">العربية</option>
-            </select>
-          </label>
+              label={t('Langue', 'Language', 'اللغة')}
+              shown={language === 'ar' ? 'ع' : language.toUpperCase()}
+              choices={[
+                { value: 'fr', label: 'Français' },
+                { value: 'en', label: 'English' },
+                { value: 'ar', label: 'العربية' },
+              ]}
+              onChange={select}
+            />
+          </div>
         )}
       </div>
     </footer>

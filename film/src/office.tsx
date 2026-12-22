@@ -19,6 +19,7 @@ import {
   type Template,
   type Props,
 } from './tour'
+import { Select } from './select'
 import { DocumentPreview, Icon, Panel, useLabel } from './ui'
 
 export function Bill({ time, data, go }: Props) {
@@ -458,15 +459,17 @@ export function Payment({ time, data, go, change }: Props) {
           </div>
           {!paid && (
             <div className="pay-action">
-              <select
-                aria-label={t('Moyen de paiement', 'Payment method', 'طريقة الدّفع')}
+              <Select
+                up
+                label={t('Moyen de paiement', 'Payment method', 'طريقة الدّفع')}
                 value={data.method}
-                onChange={(e) => change({ method: e.target.value })}
-              >
-                <option value="cash">{t('Espèces', 'Cash', 'نقدًا')}</option>
-                <option value="check">{t('Chèque', 'Cheque', 'شيك')}</option>
-                <option value="transfer">{t('Virement', 'Bank transfer', 'تحويل بنكي')}</option>
-              </select>
+                choices={[
+                  { value: 'cash', label: t('Espèces', 'Cash', 'نقدًا') },
+                  { value: 'check', label: t('Chèque', 'Cheque', 'شيك') },
+                  { value: 'transfer', label: t('Virement', 'Bank transfer', 'تحويل بنكي') },
+                ]}
+                onChange={(method) => change({ method })}
+              />
               <button className="native settle" onClick={() => go(taps.pay, true)}>
                 <Icon name="MoneyTick" />
                 {t('Encaisser', 'Take payment', 'تسجيل الدّفع')}
