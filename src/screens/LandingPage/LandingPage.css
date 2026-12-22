@@ -897,8 +897,14 @@ a.site-button:hover {
   background: #dcf8ef;
   color: #007b63;
 }
+.event-copy {
+  flex: 1;
+}
+.event-heading {
+  display: flex;
+  gap: 8px;
+}
 .update strong {
-  display: block;
   color: var(--ink);
   font-size: 1.1em;
   margin-bottom: 3px;

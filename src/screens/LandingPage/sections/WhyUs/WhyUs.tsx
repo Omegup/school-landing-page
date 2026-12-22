@@ -47,19 +47,21 @@ export function SchoolDay({
               <span className="event-icon">
                 <Icon size={22} />
               </span>
-              <span>
-                <strong>
-                  {t(
-                    chapter === "presences" && preview?.absent
-                      ? "day.presences.absent"
-                      : "day." + chapter + ".title",
-                  )}
-                </strong>
+              <span className="event-copy">
+                <span className="event-heading">
+                  <strong>
+                    {t(
+                      chapter === "presences" && preview?.absent
+                        ? "day.presences.absent"
+                        : "day." + chapter + ".title",
+                    )}
+                  </strong>
+                  <time dateTime={time}>
+                    <bdi dir="ltr">{time}</bdi>
+                  </time>
+                </span>
                 {preview && t("day." + chapter + ".message", preview)}
               </span>
-              <time dateTime={time}>
-                <bdi dir="ltr">{time}</bdi>
-              </time>
               <Play size={14} fill="currentColor" />
             </a>
           ))}
