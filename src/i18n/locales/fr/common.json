@@ -15,7 +15,7 @@
     "top": "Retour en haut",
     "features": "Fonctionnalités",
     "why": "En pratique",
-    "about": "À propos",
+    "about": "FAQ",
     "pricing": "Tarifs",
     "contact": "Contact",
     "demo": "Démo gratuite",
@@ -62,9 +62,9 @@
     }
   },
   "about": {
-    "kicker": "À propos",
-    "title": "Conçu à Zarzis, pour les écoles.",
-    "body": "Chez Omegup, nous avons créé Forfellow pour que les équipes scolaires consacrent moins de temps aux doubles saisies et plus de temps aux élèves.",
+    "kicker": "Questions fréquentes",
+    "title": "Forfellow convient-il à votre école ?",
+    "body": "Créez vos emplois du temps selon les disponibilités des enseignants, personnalisez vos formulaires d’inscription et programmez vos rappels de paiement.",
     "audience": {
       "question": "À qui s’adresse Forfellow ?",
       "answer": "Aux écoles primaires, jardins d’enfants et clubs éducatifs. Chaque membre de la communauté dispose de son propre espace."

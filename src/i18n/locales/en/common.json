@@ -15,7 +15,7 @@
     "top": "Back to top",
     "features": "Features",
     "why": "In action",
-    "about": "About",
+    "about": "FAQ",
     "pricing": "Pricing",
     "contact": "Contact",
     "demo": "Free demo",
@@ -62,9 +62,9 @@
     }
   },
   "about": {
-    "kicker": "About us",
-    "title": "Built in Zarzis for schools.",
-    "body": "We built Forfellow at Omegup so school teams can spend less time entering the same information twice and more time with students.",
+    "kicker": "Frequently asked questions",
+    "title": "Is Forfellow right for your school?",
+    "body": "Build timetables around teacher availability, customise enrolment forms and choose when to send payment reminders.",
     "audience": {
       "question": "Who is Forfellow for?",
       "answer": "Primary schools, kindergartens and educational clubs. Each member of the school community gets their own space."
