@@ -100,7 +100,11 @@ export function Select<V extends string | number>({
               data-active={index === active ? '' : undefined}
               onPointerEnter={() => setActive(index)}
               onPointerDown={(event) => event.preventDefault()}
-              onClick={() => pick(index)}
+              onClick={(event) => {
+                // Don't let the wrapping label click the trigger again.
+                event.preventDefault()
+                pick(index)
+              }}
             >
               {choice.label}
             </li>

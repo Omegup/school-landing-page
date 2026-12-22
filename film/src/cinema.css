@@ -59,11 +59,19 @@ a:focus-visible,
   outline: 3px solid #699cff;
   outline-offset: 2px;
 }
-button:hover:enabled {
+:is(button:hover:enabled, [data-gesture]) {
   filter: brightness(0.94);
 }
-button:active:enabled {
+:is(button:active:enabled, [data-gesture='press']) {
   filter: brightness(0.87);
+}
+.set [data-gesture] {
+  outline: 0.16em solid #35a7ff88;
+  outline-offset: 0.12em;
+}
+.set [data-gesture='press'] {
+  scale: 0.95;
+  outline-color: var(--school);
 }
 input,
 textarea {

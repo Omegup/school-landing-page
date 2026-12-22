@@ -60,7 +60,7 @@
   color: white;
   font-weight: 500;
 }
-.native:hover:enabled {
+.native:is(:hover, [data-gesture]):enabled {
   background: #239ced;
 }
 .success {
@@ -326,8 +326,8 @@
   height: 100%;
   border-radius: 0.45cqw;
 }
-.availability .block-slot:hover,
-.availability .slot:hover {
+.availability .block-slot:is(:hover, [data-gesture]),
+.availability .slot:is(:hover, [data-gesture]) {
   background: #ffce5b55;
 }
 .availability .slot .icon {
@@ -434,7 +434,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.reg-list button:hover {
+.reg-list button:is(:hover, [data-gesture]) {
   outline: 0.48cqw solid #35a7ff;
 }
 .spotlight .reg-list li:nth-child(2) {
@@ -586,7 +586,7 @@
   box-shadow: 0 1.7cqw 5cqw #10345834;
   border: 1px solid white;
 }
-.push:hover {
+.push:is(:hover, [data-gesture]) {
   background: white;
   filter: none;
 }
@@ -1046,7 +1046,7 @@
   background: #f4f5f8;
   color: #dd425b;
 }
-.keys button:hover {
+.keys button:is(:hover, [data-gesture]) {
   background: #e3f5ff;
   border-color: var(--school);
 }

@@ -279,7 +279,10 @@ type Hit = [number, string | false, ('pointer' | 'touch')?]
 type Action = Pick<Props, 'step' | 'time' | 'data' | 'edits' | 'live'>
 function gestures({ step, data, edits, live }: Action) {
   const targets: Partial<Record<Step, Hit[]>> = {
-    form: [[taps.submit, '.enrol .native', 'touch']],
+    form: [
+      [taps.level, '.enrol .pick button', 'touch'],
+      [taps.submit, '.enrol .native', 'touch'],
+    ],
     aps: [
       [taps.block, edits.blocked !== false && live.blocked === undefined && '.block-slot'],
       [taps.prefer, edits.preferred !== false && live.preferred === undefined && '.slot'],
@@ -298,7 +301,7 @@ function gestures({ step, data, edits, live }: Action) {
       [taps.send, '.compose .native'],
     ],
     edit: [
-      [taps.select, '.times select'],
+      [taps.select, '.times .pick button'],
       [taps.saveLesson, '.spot.save'],
       [taps.notify, edits.savedLesson?.notified === false ? '.spot.no' : '.spot.yes'],
     ],
@@ -391,6 +394,11 @@ export function Hand(action: Action) {
     )
     cursor.style.setProperty('--pulse', String(p))
     cursor.classList.toggle('touch', kind === 'touch')
+
+    // Use film time so pausing or seeking clears the effect without firing a click.
+    if (!target || delta < -0.3 || delta > 0.14) return
+    target.setAttribute('data-gesture', delta < -0.11 ? 'hover' : 'press')
+    return () => target.removeAttribute('data-gesture')
   }, [action])
   return (
     <div ref={hand} hidden className="hand" aria-hidden="true">

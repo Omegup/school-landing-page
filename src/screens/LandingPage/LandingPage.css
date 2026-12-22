@@ -756,7 +756,7 @@ a.site-button:hover {
   font-variant-numeric: tabular-nums;
 }
 .pager button:hover,
-.back:hover,
+.back.back:hover,
 .dialog-dismiss:hover,
 .screen:hover span {
   color: white;

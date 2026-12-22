@@ -56,7 +56,7 @@ const scenes = {
   closing: Closing,
 } satisfies Record<Step, (props: Props) => React.JSX.Element>
 
-const interactive = 'a,button,input,label,textarea,select,.preview,dialog,.table-scroll,.channels'
+const interactive = 'a,button,input,label,textarea,.pick,.preview,dialog,.table-scroll,.channels'
 type Draft = { revision: number; step: Step; values: Edits; before: Edits; attempted?: boolean }
 function App() {
   const [language, select] = useState(() => {
@@ -165,7 +165,7 @@ function App() {
           if (e.target instanceof Element && e.target.closest('.table-scroll,.channels')) pause()
         }}
         onFocusCapture={(e) => {
-          if (e.target.matches('input,textarea,select')) pause()
+          if (e.target.matches('input,textarea,[role=combobox]')) pause()
         }}
         onClick={(e) => {
           if (
