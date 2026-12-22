@@ -694,6 +694,7 @@ a.site-button:hover {
   border-radius: 12px;
 }
 .capture img {
+  position: relative;
   width: 100%;
   height: auto;
   opacity: 0;
