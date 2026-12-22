@@ -1000,6 +1000,7 @@
   inset-inline: -1.4em auto;
   top: -1.4em;
   width: 1.9em;
+  transform-origin: center;
   scale: -1 1;
 }
 .closing-actions .rays:dir(rtl) {
@@ -1033,6 +1034,11 @@
 }
 .request:hover .icon {
   rotate: 0deg;
+}
+@container (max-width: 330px) {
+  .request .icon {
+    display: none;
+  }
 }
 .closing-actions .reload {
   position: absolute;
