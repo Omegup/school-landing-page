@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Maximize2, Play } from "lucide-react";
 import {
@@ -19,6 +19,38 @@ import {
   type MainTabId,
   type Module,
 } from "../../../../lib/schoolUp-data";
+import { capture, type Capture } from "../../../../lib/captures";
+
+// A blurred preview holds the exact place of the screenshot until it fades in.
+function Screenshot({
+  image,
+  alt,
+  lazy,
+}: {
+  image: Capture;
+  alt: string;
+  lazy?: boolean;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <span className="capture" data-loaded={loaded}>
+      <img className="capture-preview" src={image.preview} alt="" />
+      <img
+        ref={(element) => {
+          if (element?.complete) setLoaded(true);
+        }}
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={alt}
+        loading={lazy ? "lazy" : "eager"}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
+    </span>
+  );
+}
 
 function Screens({
   module,
@@ -32,7 +64,14 @@ function Screens({
   const { t } = useTranslation("features");
   const [index, setIndex] = useState(0);
   const count = module.images.length;
-  const image = module.images[index];
+  const image = capture(module.images[index]);
+  useEffect(() => {
+    if (count < 2) return;
+    for (const offset of [1, -1])
+      new Image().src = capture(
+        module.images[(index + count + offset) % count],
+      ).src;
+  }, [module, index, count]);
   function step(offset: number) {
     setIndex((i) => (i + count + offset) % count);
   }
@@ -58,8 +97,8 @@ function Screens({
             className="screen"
             aria-label={t("enlarge", { title })}
           >
-            <img key={image} src={image} alt={title} loading="lazy" />
-            <span>
+            <Screenshot key={image.src} image={image} alt={title} lazy />
+            <span className="zoom">
               <Maximize2 size={18} />
             </span>
           </button>
@@ -67,7 +106,7 @@ function Screens({
         <DialogContent className="image-dialog" aria-describedby={undefined}>
           <DialogTitle>{title}</DialogTitle>
           <div className="image-full" data-desktop={desktop}>
-            <img src={image} alt={title} />
+            <Screenshot key={image.src} image={image} alt={title} />
           </div>
           {pager}
         </DialogContent>
