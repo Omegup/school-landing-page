@@ -67,7 +67,8 @@ export function Hero({
       }
       if (data === "tour:demo") requestDemo();
       if (data === "tour:home" || data === "tour:ended") {
-        if (data === "tour:home") setPaused(true);
+        // Otherwise the cover's countdown would start the film again.
+        setPaused(true);
         home();
       }
     }

@@ -454,18 +454,40 @@
   padding: 0 4.5cqw;
   border-bottom: 1px solid var(--line);
 }
-.post-reactions button {
+.post-reactions .pick button {
   padding: 2cqw;
-  position: relative;
-  z-index: 1;
+  border-radius: 50%;
 }
-.post-reactions .has-heart {
-  color: #f34a56;
+.post-reactions .pick button > .icon {
+  display: none;
 }
-.has-heart .icon {
-  fill: currentColor;
+.post-reactions .pick button span .icon {
+  width: 6.3cqw;
+  height: 6.3cqw;
 }
-.post-reactions span {
+.post-reactions [data-gesture] {
+  outline: none;
+}
+.post-reactions .pick ul {
+  display: flex;
+  padding: 1.2cqw 2cqw;
+  overflow: visible;
+  border-radius: 3cqw;
+  box-shadow: 0 2cqw 6cqw #10284a38;
+}
+.post-reactions .pick li {
+  padding: 1.5cqw;
+  border-radius: 50%;
+}
+.post-reactions .pick li .icon {
+  width: 10cqw;
+  height: 10cqw;
+  transition: transform 0.15s ease-out;
+}
+.post-reactions .pick li[data-active] .icon {
+  transform: translateY(-2cqw) scale(1.17);
+}
+.post-reactions > span {
   font-size: 4cqw;
   gap: 1.5cqw;
 }

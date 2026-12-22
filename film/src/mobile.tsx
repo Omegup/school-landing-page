@@ -372,7 +372,7 @@ export function Story(props: Props) {
   const t = useLabel(),
     s = props.time - 56
   const zoom = ease(s, 1.42, 3.02)
-  const age = props.time - taps.heart
+  const age = props.time - taps.react
   const lead = useRef<HTMLDivElement>(null)
   // Match the full-bleed photo to the actual post, including localized text
   // and the phone's responsive width. Only one copy is visible at any time.
@@ -421,7 +421,7 @@ export function Story(props: Props) {
           }}
         >
           <StoryPhone {...props} />
-          {props.data.liked &&
+          {props.data.reaction === 'ReactHeart' &&
             [colors.orange, colors.gold, '#ff9fbe', 'white'].map((color, i) => {
               const life = age - 0.083 * i
               const p = rise(life, 0, 1.48)

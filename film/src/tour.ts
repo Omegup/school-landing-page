@@ -72,7 +72,8 @@ export const taps = {
   select: 47.91,
   saveLesson: 49.34,
   notify: 50.61,
-  heart: 61.36,
+  openReactions: 60.25,
+  react: 61.36,
   mark: 64.4,
   publish: 68.45,
   reminder: 86.62,
@@ -259,6 +260,13 @@ export const originalSlot: Slot = { start: 9 * 60, duration: 60 }
 const exampleLesson: Lesson = { from: originalSlot, start: 14 * 60, duration: 60, notified: true }
 export type Channel = 'push' | 'email' | 'sms'
 export type Template = { subject: string; body: string }
+export const reactions = [
+  { icon: 'ReactLike', label: l('J’aime', 'Like', 'أعجبني') },
+  { icon: 'ReactClap', label: l('Bravo', 'Bravo', 'أحسنت') },
+  { icon: 'ReactHeart', label: l('J’adore', 'Love', 'أحببته') },
+  { icon: 'ReactLamp', label: l('Bonne idée', 'Great idea', 'فكرة رائعة') },
+  { icon: 'ReactLaughing', label: l('Drôle', 'Funny', 'مضحك') },
+] as const
 export type Edits = Partial<{
   first: string
   last: string
@@ -273,7 +281,7 @@ export type Edits = Partial<{
   email: boolean
   sms: boolean
   mark: string
-  liked: boolean
+  reaction: (typeof reactions)[number]['icon'] | false
   days: string
   reminderName: string
   reminderMail: boolean
@@ -310,6 +318,7 @@ export function frame(time: number, edits: Edits, lang: Language, live: Edits = 
     `Mosaic workshop for ${group} on Friday 25 September. Meet at 8:45 am outside the school.`,
     `ورشة فسيفساء للقسم ${group} يوم الجمعة 25 سبتمبر. اللقاء أمام المدرسة الساعة 8:45.`,
   )[lang]
+  const targetReaction = edits.reaction ?? 'ReactHeart'
   const keys = markKeys(edits.mark ?? '16')
   const reminderName = l('Premier rappel', 'First reminder', 'التذكير الأوّل')[lang]
   const choices = examples(groups)
@@ -338,7 +347,8 @@ export function frame(time: number, edits: Edits, lang: Language, live: Edits = 
         .filter(({ at }) => time >= at)
         .map(({ key }) => key)
         .join(''),
-    liked: live.liked ?? toggle(edits.liked, taps.heart),
+    targetReaction,
+    reaction: time >= taps.react ? targetReaction : false,
     assignment: live.assignment ?? typed(edits.assignment ?? assignment, time, 32.19, 33.44),
     note: live.note ?? typed(edits.note ?? note, time, 33.51, 35.73),
     invitation: live.invitation ?? typed(edits.invitation ?? invitation, time, 42.18, 44.07),

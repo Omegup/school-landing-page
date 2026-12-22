@@ -1,5 +1,6 @@
 import { school, tutor, mother } from './cast'
-import { modules, tabs, useTranslate, type Props } from './tour'
+import { Select } from './select'
+import { modules, reactions, tabs, taps, useTranslate, type Props } from './tour'
 import { Brand, Face, Icon, Phone, art, useLabel } from './ui'
 
 export function Dashboard({ go, data }: Props) {
@@ -141,10 +142,12 @@ export function Dashboard({ go, data }: Props) {
   )
 }
 
-export function StoryPhone({ data, step, go, change }: Props) {
+export function StoryPhone({ data, step, go, change, playing, time }: Props) {
   const t = useLabel()
+  const translate = useTranslate()
   const teaser = step === 'community'
-  const { group } = data
+  const { group, reaction, targetReaction } = data
+  const preview = playing && time >= taps.openReactions && time < taps.react
   const title = t('Stories de la classe', 'Class Stories', 'قصص القسم')
   return (
     <Phone clock="11:02" className="story-phone">
@@ -167,14 +170,27 @@ export function StoryPhone({ data, step, go, change }: Props) {
         </p>
         <img className="workshop-photo" src={art.workshop} alt={title} draggable={false} />
         <div className="post-reactions">
-          <button
-            className={data.liked ? 'has-heart' : ''}
-            aria-pressed={data.liked}
-            onClick={() => change({ liked: !data.liked })}
-            aria-label={t('Réagir à la Story', 'React to the Story', 'تفاعل مع القصّة')}
-          >
-            <Icon name={data.liked ? 'Heart' : 'Like'} />
-          </button>
+          <Select
+            up
+            label={t('Réagir à la Story', 'React to the Story', 'تفاعل مع القصّة')}
+            value={reaction || undefined}
+            shown={<Icon name={reaction || 'Like'} />}
+            preview={preview && targetReaction ? targetReaction : undefined}
+            choices={reactions.map(({ icon, label }) => ({
+              value: icon,
+              label: (
+                <span role="img" aria-label={translate(label)} title={translate(label)}>
+                  <Icon name={icon} />
+                </span>
+              ),
+            }))}
+            onChange={(value) =>
+              change(
+                { reaction: value === reaction ? false : value },
+                time < taps.react ? taps.react : undefined,
+              )
+            }
+          />
           <span>
             <Icon name="MessageText" />4
           </span>

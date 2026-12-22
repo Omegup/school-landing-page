@@ -308,11 +308,8 @@ function gestures({ step, data, edits, live }: Action) {
     ],
     moved: [[53.54, '.push', 'touch']],
     story: [
-      [
-        taps.heart,
-        edits.liked !== false && live.liked === undefined && '.post-reactions button',
-        'touch',
-      ],
+      [taps.openReactions, data.targetReaction && '.post-reactions button', 'touch'],
+      [taps.react, data.targetReaction && '.post-reactions li[data-active]', 'touch'],
     ],
     marks: [
       [taps.mark, '.reg-list li:nth-child(2) button', 'touch'],

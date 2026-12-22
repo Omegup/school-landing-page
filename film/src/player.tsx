@@ -114,7 +114,7 @@ export function usePlayback(select: (lang: Language) => void) {
         return
       }
       if (t >= duration) {
-        go(0, !embedded)
+        go(0)
         if (embedded) parent.postMessage('tour:ended', location.origin)
         return
       }
