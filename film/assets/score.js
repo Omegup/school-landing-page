@@ -224,7 +224,7 @@ function soundtrack(
   ]) {
     pitches.forEach((n, i) => note(at + i * (at < 33 ? 0.48 : 0.156), n, 0.82, 0.08, 0.12, mallet))
   }
-  // Same two notes every time a Forfellow notification reaches the family.
+  // Same two notes every time a ForFellow notification reaches the family.
   for (const at of alerts) {
     note(at, 74, 0.49, 0.174, -0.04, mallet)
     note(at + 0.145, 81, 0.88, 0.152, 0.08, mallet)

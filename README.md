@@ -1,4 +1,4 @@
-# Forfellow
+# ForFellow
 
 The interactive tour is the source in `film/`; `pnpm dev` and `pnpm build` build it into `public/tour/`.
 

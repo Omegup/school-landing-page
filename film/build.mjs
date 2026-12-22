@@ -57,7 +57,7 @@ const options = {
           const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Forfellow</title>
+<title>ForFellow</title>
 <link rel="icon" href="${art.logo}">
 <style>/*! ${license} */\n${fonts.join('')}${css}</style></head>
 <body>${sprite}${paper}<div id="app"></div><script>${script.replace(/<\/script/gi, '<\\/script')}</script></body></html>`

@@ -86,10 +86,10 @@ const getEmailTemplate = (
     // English template
     en: `<div style="font-family:'Quicksand',Arial,sans-serif; max-width:600px; margin:0 auto; background:#ffffff;">
           <div style="text-align:center; margin-bottom:30px; padding:20px; background:linear-gradient(135deg, #3879F0 0%, #A068AE 100%);">
-            <img src="https://www.schoolup.info/Logo.svg" alt="Forfellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
+            <img src="https://www.schoolup.info/Logo.svg" alt="ForFellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
           </div>
           <div style="padding:0 20px;">
-            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">Thank You for Contacting Forfellow!</h2>
+            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">Thank You for Contacting ForFellow!</h2>
             <p style="color:#323232; font-size:16px; line-height:1.6;">Dear ${name},</p>
             <p style="color:#323232; font-size:16px; line-height:1.6;">We've received your inquiry about "${subject}". Here are the details you provided:</p>
             <div style="background:#DEEAFF; padding:20px; border-left:4px solid #3879F0; margin:20px 0; border-radius:8px;">
@@ -108,12 +108,12 @@ const getEmailTemplate = (
                 "<br>"
               )}</p>
             </div>
-            <p style="color:#323232; font-size:16px; line-height:1.6;">Our educational technology specialists will review your inquiry and respond within 24 hours with detailed information about Forfellow's comprehensive school management platform.</p>
+            <p style="color:#323232; font-size:16px; line-height:1.6;">Our educational technology specialists will review your inquiry and respond within 24 hours with detailed information about ForFellow's comprehensive school management platform.</p>
             <p style="color:#323232; font-size:16px; line-height:1.6; margin-top:20px;">Best regards,</p>
-            <p style="color:#3879F0; font-size:16px; font-weight:bold;">Forfellow Team</p>
+            <p style="color:#3879F0; font-size:16px; font-weight:bold;">ForFellow Team</p>
           </div>
           <footer style="font-size:12px; color:#777; text-align:center; margin-top:40px; border-top:1px solid #DEEAFF; padding:20px; background:#f8f9fa;">
-            © ${new Date().getFullYear()} Forfellow. All rights reserved.<br>
+            © ${new Date().getFullYear()} ForFellow. All rights reserved.<br>
             <span style="color:#3879F0;">${
               process.env.EMAIL_USER
             }</span> | <a href="https://www.schoolup.info" style="color:#3879F0; text-decoration:none;">www.schoolup.info</a>
@@ -123,10 +123,10 @@ const getEmailTemplate = (
     // French template
     fr: `<div style="font-family:'Quicksand',Arial,sans-serif; max-width:600px; margin:0 auto; background:#ffffff;">
           <div style="text-align:center; margin-bottom:30px; padding:20px; background:linear-gradient(135deg, #3879F0 0%, #A068AE 100%);">
-            <img src="https://www.schoolup.info/Logo.svg" alt="Forfellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
+            <img src="https://www.schoolup.info/Logo.svg" alt="ForFellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
           </div>
           <div style="padding:0 20px;">
-            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">Merci d'avoir contacté Forfellow !</h2>
+            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">Merci d'avoir contacté ForFellow !</h2>
             <p style="color:#323232; font-size:16px; line-height:1.6;">Cher/Chère ${name},</p>
             <p style="color:#323232; font-size:16px; line-height:1.6;">Nous avons bien reçu votre demande concernant "${subject}". Voici les détails que vous avez fournis :</p>
             <div style="background:#DEEAFF; padding:20px; border-left:4px solid #3879F0; margin:20px 0; border-radius:8px;">
@@ -145,12 +145,12 @@ const getEmailTemplate = (
                 "<br>"
               )}</p>
             </div>
-            <p style="color:#323232; font-size:16px; line-height:1.6;">Nos spécialistes en technologie éducative examineront votre demande et vous répondront dans les 24 heures avec des informations détaillées sur la plateforme complète de gestion scolaire Forfellow.</p>
+            <p style="color:#323232; font-size:16px; line-height:1.6;">Nos spécialistes en technologie éducative examineront votre demande et vous répondront dans les 24 heures avec des informations détaillées sur la plateforme complète de gestion scolaire ForFellow.</p>
             <p style="color:#323232; font-size:16px; line-height:1.6; margin-top:20px;">Cordialement,</p>
-            <p style="color:#3879F0; font-size:16px; font-weight:bold;">L'équipe Forfellow</p>
+            <p style="color:#3879F0; font-size:16px; font-weight:bold;">L'équipe ForFellow</p>
           </div>
           <footer style="font-size:12px; color:#777; text-align:center; margin-top:40px; border-top:1px solid #DEEAFF; padding:20px; background:#f8f9fa;">
-            © ${new Date().getFullYear()} Forfellow. Tous droits réservés.<br>
+            © ${new Date().getFullYear()} ForFellow. Tous droits réservés.<br>
             <span style="color:#3879F0;">${
               process.env.EMAIL_USER
             }</span> | <a href="https://www.schoolup.info" style="color:#3879F0; text-decoration:none;">www.schoolup.info</a>
@@ -160,10 +160,10 @@ const getEmailTemplate = (
     // Arabic template (right-to-left)
     ar: `<div style="font-family:'Quicksand',Arial,sans-serif; max-width:600px; margin:0 auto; direction:rtl; text-align:right; background:#ffffff;">
           <div style="text-align:center; margin-bottom:30px; padding:20px; background:linear-gradient(135deg, #3879F0 0%, #A068AE 100%);">
-            <img src="https://www.schoolup.info/Logo.svg" alt="Forfellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
+            <img src="https://www.schoolup.info/Logo.svg" alt="ForFellow Logo" style="max-width:180px; filter:brightness(0) invert(1);">
           </div>
           <div style="padding:0 20px;">
-            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">شكراً لتواصلك مع Forfellow!</h2>
+            <h2 style="color:#3879F0; text-align:center; font-family:'Krona One',Arial,sans-serif; margin-bottom:20px;">شكراً لتواصلك مع ForFellow!</h2>
             <p style="color:#323232; font-size:16px; line-height:1.6;">عزيزي/عزيزتي ${name}،</p>
             <p style="color:#323232; font-size:16px; line-height:1.6;">لقد استلمنا استفسارك بخصوص "${subject}". إليك التفاصيل التي قدمتها:</p>
             <div style="background:#DEEAFF; padding:20px; border-right:4px solid #3879F0; margin:20px 0; border-radius:8px;">
@@ -182,12 +182,12 @@ const getEmailTemplate = (
                 "<br>"
               )}</p>
             </div>
-            <p style="color:#323232; font-size:16px; line-height:1.6;">سيقوم متخصصو التكنولوجيا التعليمية لدينا بمراجعة استفسارك والرد عليك خلال 24 ساعة بمعلومات مفصلة حول منصة Forfellow الشاملة لإدارة المدارس.</p>
+            <p style="color:#323232; font-size:16px; line-height:1.6;">سيقوم متخصصو التكنولوجيا التعليمية لدينا بمراجعة استفسارك والرد عليك خلال 24 ساعة بمعلومات مفصلة حول منصة ForFellow الشاملة لإدارة المدارس.</p>
             <p style="color:#323232; font-size:16px; line-height:1.6; margin-top:20px;">مع أطيب التحيات،</p>
-            <p style="color:#3879F0; font-size:16px; font-weight:bold;">فريق Forfellow</p>
+            <p style="color:#3879F0; font-size:16px; font-weight:bold;">فريق ForFellow</p>
           </div>
           <footer style="font-size:12px; color:#777; text-align:center; margin-top:40px; border-top:1px solid #DEEAFF; padding:20px; background:#f8f9fa;">
-            © ${new Date().getFullYear()} Forfellow. جميع الحقوق محفوظة.<br>
+            © ${new Date().getFullYear()} ForFellow. جميع الحقوق محفوظة.<br>
             <span style="color:#3879F0;">${
               process.env.EMAIL_USER
             }</span> | <a href="https://www.schoolup.info" style="color:#3879F0; text-decoration:none;">www.schoolup.info</a>
@@ -201,9 +201,9 @@ const getEmailTemplate = (
 // Get email subject based on language
 const getEmailSubject = (language) => {
   const subjects = {
-    en: "Thank you for contacting Forfellow - Educational Management Platform",
-    fr: "Merci d'avoir contacté Forfellow - Plateforme de Gestion Éducative",
-    ar: "شكراً لتواصلك مع Forfellow - منصة إدارة التعليم",
+    en: "Thank you for contacting ForFellow - Educational Management Platform",
+    fr: "Merci d'avoir contacté ForFellow - Plateforme de Gestion Éducative",
+    ar: "شكراً لتواصلك مع ForFellow - منصة إدارة التعليم",
   };
 
   return subjects[language] || subjects.en;
@@ -243,10 +243,10 @@ app.post("/api/send-email", async (req, res) => {
     await transporter.sendMail({
       from: `"${name}" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
-      subject: `Forfellow Contact Form: ${subject}`,
+      subject: `ForFellow Contact Form: ${subject}`,
       html: `<div style="font-family:'Quicksand',Arial,sans-serif; max-width:600px; margin:0 auto; background:#ffffff;">
                <div style="text-align:center; margin-bottom:20px; padding:15px; background:linear-gradient(135deg, #3879F0 0%, #A068AE 100%);">
-                 <h2 style="color:#ffffff; font-family:'Krona One',Arial,sans-serif; margin:0;">New Contact Inquiry - Forfellow</h2>
+                 <h2 style="color:#ffffff; font-family:'Krona One',Arial,sans-serif; margin:0;">New Contact Inquiry - ForFellow</h2>
                </div>
                <div style="padding:0 20px;">
                  <p style="color:#323232; font-size:16px;"><strong style="color:#3879F0;">Name:</strong> ${name}</p>
@@ -275,7 +275,7 @@ app.post("/api/send-email", async (req, res) => {
 
     // → Confirmation to sender in their preferred language
     await transporter.sendMail({
-      from: `"Forfellow" <${process.env.EMAIL_USER}>`,
+      from: `"ForFellow" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: getEmailSubject(userLanguage),
       html: getEmailTemplate(

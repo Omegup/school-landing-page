@@ -1,8 +1,8 @@
 {
-  "brand": "Forfellow",
+  "brand": "ForFellow",
   "omegup": "Omegup",
-  "title": "Forfellow — One app for your whole school",
-  "description": "Manage enrolment, timetables, attendance, grades and billing. Forfellow connects your school and its families on the web and on mobile.",
+  "title": "ForFellow — One app for your whole school",
+  "description": "Manage enrolment, timetables, attendance, grades and billing. ForFellow connects your school and its families on the web and on mobile.",
   "languages": {
     "fr": "Français",
     "en": "English",
@@ -11,7 +11,7 @@
   "nav": {
     "title": "Main navigation",
     "footer": "Quick links",
-    "home": "Forfellow — Home",
+    "home": "ForFellow — Home",
     "top": "Back to top",
     "features": "Features",
     "why": "In action",
@@ -42,7 +42,7 @@
     }
   },
   "day": {
-    "kicker": "A day with Forfellow",
+    "kicker": "A day with ForFellow",
     "title": "A change at school?",
     "accent": "Parents hear right away.",
     "body": "A late arrival, a rescheduled class, a new assignment. The right families get a notification on their phones as soon as things change.",
@@ -63,10 +63,10 @@
   },
   "about": {
     "kicker": "Frequently asked questions",
-    "title": "Is Forfellow right for your school?",
+    "title": "Is ForFellow right for your school?",
     "body": "Build timetables around teacher availability, customise enrolment forms and choose when to send payment reminders.",
     "audience": {
-      "question": "Who is Forfellow for?",
+      "question": "Who is ForFellow for?",
       "answer": "Primary schools, kindergartens and educational clubs. Each member of the school community gets their own space."
     },
     "setup": {

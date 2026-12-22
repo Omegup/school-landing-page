@@ -24,7 +24,7 @@ export function Brand() {
   return (
     <span className="brand" dir="ltr">
       <img src={art.logo} width="40" height="40" alt="" />
-      Forfellow
+      ForFellow
     </span>
   )
 }

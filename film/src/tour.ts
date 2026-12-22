@@ -167,7 +167,7 @@ export const chapters = [
     icon: 'People',
     label: l('Quatre espaces', 'Four spaces', 'أربعة فضاءات'),
   },
-  { key: 'closing', id: 'contact', icon: 'Sms', label: l('Forfellow', 'Forfellow', 'فورفيلو') },
+  { key: 'closing', id: 'contact', icon: 'Sms', label: l('ForFellow', 'ForFellow', 'فورفيلو') },
 ] satisfies { key: Step; id: string; icon: string; label: ReturnType<typeof l> }[]
 export const chapterAt = (time: number) =>
   Math.max(

@@ -336,7 +336,7 @@ export function Notification(props: Props) {
                   >
                     <span>
                       <img src={art.logo} alt="" />
-                      Forfellow<small>{t('maintenant', 'now', 'الآن')}</small>
+                      ForFellow<small>{t('maintenant', 'now', 'الآن')}</small>
                     </span>
                     <strong>{n.title}</strong>
                     <span className="push-body">{n.body}</span>

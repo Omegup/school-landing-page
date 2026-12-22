@@ -1,8 +1,8 @@
 {
-  "brand": "Forfellow",
+  "brand": "ForFellow",
   "omegup": "Omegup",
-  "title": "Forfellow — Toute la vie scolaire dans une seule application",
-  "description": "Inscriptions, emplois du temps, présences, notes et facturation. Forfellow réunit la direction, les enseignants, les familles et les élèves sur le web et sur mobile.",
+  "title": "ForFellow — Toute la vie scolaire dans une seule application",
+  "description": "Inscriptions, emplois du temps, présences, notes et facturation. ForFellow réunit la direction, les enseignants, les familles et les élèves sur le web et sur mobile.",
   "languages": {
     "fr": "Français",
     "en": "English",
@@ -11,7 +11,7 @@
   "nav": {
     "title": "Navigation principale",
     "footer": "Liens utiles",
-    "home": "Forfellow — Accueil",
+    "home": "ForFellow — Accueil",
     "top": "Retour en haut",
     "features": "Fonctionnalités",
     "why": "En pratique",
@@ -42,7 +42,7 @@
     }
   },
   "day": {
-    "kicker": "Une journée avec Forfellow",
+    "kicker": "Une journée avec ForFellow",
     "title": "Un cours déplacé ?",
     "accent": "Les parents sont prévenus.",
     "body": "Un retard, un cours déplacé, un devoir publié : les parents concernés reçoivent aussitôt une notification sur leur téléphone.",
@@ -63,10 +63,10 @@
   },
   "about": {
     "kicker": "Questions fréquentes",
-    "title": "Forfellow convient-il à votre école ?",
+    "title": "ForFellow convient-il à votre école ?",
     "body": "Créez vos emplois du temps selon les disponibilités des enseignants, personnalisez vos formulaires d’inscription et programmez vos rappels de paiement.",
     "audience": {
-      "question": "À qui s’adresse Forfellow ?",
+      "question": "À qui s’adresse ForFellow ?",
       "answer": "Aux écoles primaires, jardins d’enfants et clubs éducatifs. Chaque membre de la communauté dispose de son propre espace."
     },
     "setup": {
